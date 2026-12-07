@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Track EEE</title>
-<meta name="claude:search" content="Track EEE is a CGPA planner for BUET Electrical and Electronic Engineering students. You enter your current CGPA, the last term you finished and a target, and every page recalculates: the average you need each term, a marks-to-grade calculator, a keystone-course map, workload by term, strategies, a roadmap, a weekly checklist and a CGPA simulator. It uses a navy sidebar and white reading pages in the style of a field guide. Also called a CGPA calculator, grade planner or degree roadmap.">
+<meta name="claude:search" content="Track EEE is a CGPA planner for BUET Electrical and Electronic Engineering students. You enter your current CGPA, the last term you finished and a target, and every page recalculates: the average you need each term, a marks-to-grade calculator, a course map, workload by term, strategies, a roadmap, a weekly checklist and a CGPA simulator. It uses a navy sidebar and white reading pages in the style of a field guide. Also called a CGPA calculator, grade planner or degree roadmap.">
 <meta name="description" content="A free CGPA planner for BUET EEE students. Enter your current CGPA and target to see the average you need each term, a marks-to-grade calculator, a course map, strategies, a roadmap and a simulator.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230F2342'/%3E%3Cpath d='M7 22l5-5 4 2 8-9' fill='none' stroke='%23AFC2F8' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='10' r='2.4' fill='%23AFC2F8'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#0F2342">
@@ -513,6 +513,32 @@ table.t2 td:first-child{white-space:normal}
 .wl tr.idx td{font-weight:700;border-top:2px solid var(--ink)}
 .dleg{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.86rem;color:var(--muted);margin:0 0 6px}
 .dleg svg{vertical-align:middle;margin-right:6px}
+.chains{display:flex;flex-direction:column;gap:14px}
+.chain{padding:18px 20px;border-radius:var(--radius);border:1px solid var(--line);background:var(--surface)}
+.chain h3{font-size:1.06rem;margin-bottom:4px}
+.chain p{color:var(--muted);font-size:.96rem;margin-bottom:12px}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:8px 4px}
+.pill{display:inline-flex;flex-direction:column;align-items:center;gap:1px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);text-decoration:none;line-height:1.2;min-width:84px}
+.pill b{font-size:.92rem}
+.pill small{font-family:var(--f-mono);font-size:.68rem;color:var(--faint)}
+.pill:hover{border-color:var(--accent)}
+.pill.done{border-color:var(--ok);background:var(--ok-soft)}
+.pill.now{border-color:var(--now);background:var(--now-soft)}
+.arr{color:var(--muted);font-size:1.15rem;padding:0 2px}
+.arr.d{opacity:.4}
+.line .end{font-size:.88rem;color:var(--muted);padding-left:2px}
+.xcard{padding:24px;border-radius:18px;border:1px solid var(--line);background:var(--surface);margin-bottom:28px;scroll-margin-top:120px}
+.xhead{display:flex;gap:14px;align-items:center;margin-bottom:14px}
+.xhead h3{font-size:1.3rem;margin:0}
+.tpill{flex:none;display:grid;place-items:center;min-width:62px;height:34px;padding:0 10px;border-radius:999px;border:2px solid var(--line-strong);font-family:var(--f-mono);font-size:.76rem;color:var(--muted)}
+.tpill.done{background:var(--ok);border-color:var(--ok);color:var(--surface)}
+.tpill.now{background:var(--now);border-color:var(--now);color:var(--surface)}
+.xstat{font-family:var(--f-mono);font-size:.74rem;color:var(--faint)}
+.xsum{font-size:1.04rem;margin-bottom:18px;max-width:none}
+.xl{list-style:none;padding:0;display:flex;flex-direction:column;gap:12px}
+.xl li{line-height:1.5}
+.xl a,.trail a[data-c]{font-weight:700;color:var(--accent);text-decoration:none}
+.xl a:hover,.trail a[data-c]:hover{text-decoration:underline}
 .selinfo{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:.95rem;line-height:1.55;min-height:3em}
 .rng{position:relative;height:30px}
 .rng .ax{position:absolute;left:0;right:0;top:14px;height:2px;background:var(--line)}
@@ -702,7 +728,7 @@ function shortList(d){
   if(inp.tgt<3.75)out.push(d.n75>4?"Honours (3.75) is out of reach from here.":`Honours (3.75) would take ${f2(d.n75)} a term, ${f2(d.n75-d.n)} more than your target.`);
   else if(inp.tgt===3.75)out.push("Your target is the Honours line: BUET awards Honours at a final CGPA of 3.75 or better.");
   else out.push(`Your target clears the Honours line (3.75), which alone would need ${f2(Math.max(0,d.n75))} a term.`);
-  const kw=NOWK[d.cur];out.push(`This term's keystone: ${kw[0]} (${kw[1]}).`);
+  const kw=NOWK[d.cur];out.push(`This term's key course: ${kw[0]} (${kw[1]}).`);
   out.push(`Your week starts with ${D.terms[d.cur].ch} contact hours${inp.hrs?` plus ${plural(inp.hrs,"fixed hour")}`:""}, before any self-study.`);
   return out;
 }
@@ -713,7 +739,7 @@ const PAGES=[
   {id:"home",title:"Overview",kicker:"Start here",ico:"home",col:"home"},
   {id:"mechanics",title:"How CGPA moves",kicker:"Grades and points",ico:"stairs",col:"essentials",desc:"The grade scale, your slip budget per term, and what retakes can and can't fix."},
   {id:"marks",title:"Marks to grade",kicker:"Calculator",ico:"percent",col:"rules",desc:"The final-exam score you need for each grade, given attendance and class tests."},
-  {id:"map",title:"Course map",kicker:"Keystone courses",ico:"map",col:"start",desc:"Which courses the rest of the degree builds on, and what each elective group asks for.",parts:[["map","Keystone map"],["groups","Elective groups"]]},
+  {id:"map",title:"Course map",kicker:"How courses link",ico:"map",col:"start",desc:"Which courses use which, in plain words: what to learn well, and what to revise before each term.",parts:[["map","How courses connect"],["explore","Course explorer"],["revise","Before each term"],["groups","Elective groups"]]},
   {id:"workload",title:"Workload by term",kicker:"Load",ico:"bars",col:"papers",desc:"How heavy each term is on paper, and where lab marks come from.",parts:[["terms","By term"],["labs","Lab marks"]]},
   {id:"strategies",title:"Strategies",kicker:"Plans",ico:"route",col:"writing",desc:"Three ways to run the terms left, plus what to do if a term slips."},
   {id:"rhythm",title:"Term rhythm",kicker:"Every term",ico:"cal",col:"journals",desc:"What to do in each phase of the 18-week term, and a weekly checklist.",parts:[["weeks","The 18 weeks"],["week","This week"]]},
@@ -725,11 +751,11 @@ const PAGES=[
 const LEDE={
   mechanics:"BUET turns marks into grade points in fixed 5-mark steps. Knowing exactly where the steps are tells you where an extra hour of work pays and where it doesn't.",
   marks:"In every theory course, 10 marks come from attendance, 20 from class tests and 70 from the 3-hour final. Set your marks so far to see what the final has to deliver.",
-  map:"The booklet's \"Knowledge required\" line for each course names the courses it builds on. Joined up, they show which courses carry the rest of the degree.",
+  map:"Many EEE courses use what earlier courses taught. This page shows which ones, so you know which courses to learn well and what to revise before each term.",
   workload:"Every term has about the same credits, but not the same load. This page counts what the booklet shows for each term.",
   strategies:"Three paces you could hold from here, set from your own numbers, plus a recovery plan for a term that goes wrong.",
   rhythm:"Every term runs the same 18 weeks: 14 of classes, 2 of recess before the finals, and 2 of term finals.",
-  roadmap:"The recommended plan as a sequence. Keystone courses are named first in each term; points marked \"General, verify\" are not from the booklet or the rules.",
+  roadmap:"The recommended plan as a sequence. Key courses are named first in each term; points marked \"General, verify\" are not from the booklet or the rules.",
   simulator:"Type a GPA for any term to come, or build one from course grades. Blank terms use the pace you set.",
   rules:"The booklet covers the curriculum. Grades, retakes and Honours come from BUET's undergraduate rules, which the EEE department posts separately.",
   sources:"How the numbers were produced, where the booklet disagrees with itself, and the documents behind every rule."
@@ -788,7 +814,7 @@ function findsHTML(d){
   else F.push(["Your target clears the Honours line",`BUET awards the degree with Honours at a final CGPA of 3.75 or better. Your target needs ${d.out?"more than 4.00":f2(d.n)} a term; Honours alone would need ${f2(Math.max(0,d.n75))}.`,["BUET rules §13","Calculated"]]);
   F.push(["You get one shot at an A","A retake or improvement attempt is capped at B. It is only allowed for grades below B, once per course, and for at most 4 courses in the whole degree. A grade lost on the first attempt stays lost.",["BUET rules §20"]]);
   F.push(["Almost half your grade weight is earned outside the 3-hour finals","Labs and the thesis are 40.5 of the 157.5 credits (26%), and every theory course gives 10% for attendance and 20% for class tests: 48% in all. With 10/10 and 18/20, A+ needs 74% in the final; with 7/10 and 14/20, it needs 84%.",["Booklet pp. 9–11","BUET rules §11","Calculated"]]);
-  const kw=NOWK[d.cur];F.push([`This term's keystone: ${kw[0]}`,`${kw[1][0].toUpperCase()+kw[1].slice(1)}, according to the booklet's "Knowledge required" lines. Time spent here pays back in later terms.`,["Booklet Part C","Calculated"]]);
+  const kw=NOWK[d.cur];F.push([`This term's key course: ${kw[0]}`,`${kw[1][0].toUpperCase()+kw[1].slice(1)}, according to the booklet's "Knowledge required" lines. Time spent here pays back in later terms.`,["Booklet Part C","Calculated"]]);
   if(d.cur<=3)F.push(["L3 is the crunch, so bank GPA before it","L3-T1 courses rest on 10 links to earlier courses, and five of the six L3 labs put 40–50% of the grade on a final project judged by internal and external evaluators.",["Booklet pp. 149–185","Estimate"]]);
   else if(d.cur<=5)F.push(["You are in the crunch","L3 labs put 40–50% of the grade on a final project judged by internal and external evaluators. Set your own project milestones a week ahead of the real ones.",["Booklet pp. 152–185"]]);
   else F.push(["L4: the thesis plus electives","L4-T1 is 21 credits with the thesis starting, and the electives you pick make up 25.5 credits. At least 5 must come from your major group.",["Booklet pp. 9–11"]]);
@@ -918,58 +944,201 @@ function bindMarks(){
 }
 
 /* ---------- course map ---------- */
-const N=D.nodes.map(n=>({id:n[0],title:n[1],t:n[2],r:n[3],reach:n[4],p:n[5]})),E=D.edges;
+const N=D.nodes.map(n=>({id:n[0],title:n[1],t:n[2],r:n[3],reach:n[4],p:n[5]})),E=D.edges,NB=Object.fromEntries(N.map(n=>[n.id,n]));
 let sel=null;
 const downs=(id,strict)=>{const out=new Set([id]),q=[id];while(q.length){const a=q.pop();for(const e of E)if(e[0]===a&&(!strict||e[2]<2)&&!out.has(e[1])){out.add(e[1]);q.push(e[1])}}return out};
 const REACH=[["EEE 101",14,3],["EEE 105",12,3],["EEE 201",7,2],["EEE 211",4,4],["EEE 207",4,1],["EEE 203",2,6],["EEE 205",1,6],["EEE 309",1,8],["EEE 311",1,5],["EEE 307",1,4],["EEE 305",0,8],["EEE 209",0,6],["EEE 313",0,4],["MATH 357",0,3]];
+/* what each course teaches, in plain words, and the booklet's "Knowledge required" line */
+const CI={
+  "MATH 157":["Limits and derivatives, Taylor series and partial derivatives.","sets, functions and solving equations (school maths)"],
+  "MATH 159":["Complex numbers and complex functions, plus vector calculus: gradient, divergence, curl and line and surface integrals.","differential calculus, integral calculus and geometry"],
+  "EEE 101":["Voltage, current and power; Ohm's and Kirchhoff's laws; nodal and mesh analysis; Thevenin, Norton and superposition; how RC, RL and RLC circuits respond when switched; magnetic circuits.","basics of physics, solving equations, calculus and differential equations"],
+  "EEE 105":["AC circuits with phasors and impedance, AC power and power factor, three-phase circuits, coupled coils and ideal transformers, frequency response, resonance and filters.","basics of physics, solving equations, calculus and differential equations"],
+  "PHY 165":["Electric and magnetic fields (Coulomb, Gauss, Ampère and Faraday), modern physics and mechanics.","none listed"],
+  "MATH 257":["How to solve ordinary and partial differential equations.","pre-calculus, differential and integral calculus"],
+  "EEE 201":["Diodes and rectifiers; MOSFET and BJT transistors; biasing; one- and multi-stage amplifiers; frequency response; power amplifiers.","semiconductors and Electrical Circuits I"],
+  "EEE 203":["Transformers and induction motors: how they're built, their equivalent circuits, losses and efficiency.","Electrical Circuits I and II, and Faraday's law"],
+  "EEE 211":["Signals and systems: convolution, Fourier series and transform, Laplace transform and frequency response.","mathematics, electrical circuits and mechanical systems"],
+  "EEE 205":["Synchronous generators and motors, DC machines and special machines.","Electrical Circuits I and II, Faraday's law and Energy Conversion I"],
+  "EEE 207":["Op-amps and op-amp circuits, feedback, oscillators, active filters and other analog circuits.","Electrical Circuits I and II and Electronic Circuits I"],
+  "EEE 209":["Electric and magnetic fields written with vector calculus, Maxwell's equations, waves and transmission lines.","vector calculus and coordinate geometry"],
+  "EEE 305":["Power networks: per-unit values, transmission lines, load flow, faults and stability.","electrical circuits, and Energy Conversion I and II"],
+  "EEE 307":["Crystals, how metals conduct, basic quantum mechanics, semiconductors, and dielectric and magnetic materials.","atomic and molecular physics"],
+  "EEE 309":["Noise, AM and FM modulation, sampling and pulse modulation, and multiplexing.","electric and electronic circuits, and signals and systems"],
+  "EEE 311":["Sampling, discrete-time systems, the z-transform, DFT and FFT, and digital filter design.","Continuous Signals and Linear Systems, and mathematics"],
+  "EEE 303":["Number systems, logic gates, Boolean algebra, combinational and sequential circuits, Verilog, transistor logic circuits and memory.","Electronics I and Electronics II"],
+  "EEE 313":["How charge moves in semiconductors, and how p-n junctions, BJTs and MOSFETs work inside.","Electronic Circuits I and Electrical Properties of Materials"],
+  "EEE 315":["Power switches (MOSFET, IGBT, thyristor) and converters: rectifiers, choppers, inverters and AC controllers.","Electrical Circuits I and II and Electronics I"],
+  "EEE 317":["Transfer functions, feedback, stability, root locus, frequency-domain design and state variables.","Continuous Signals and Linear Systems and DSP I"],
+  "EEE 415":["How a processor is built: instruction sets, pipelining, memory, input and output, and embedded systems.","EEE 303 Digital Electronics"],
+  "EEE 439":["Digital communication: pulse shaping, digital modulation and detection, error rates and error-correcting codes.","Communication Systems I, and signals and systems"]
+};
+/* why the later course needs the earlier one */
+const WHY={
+  "MATH 157>EEE 101":"calculus, for voltages and currents that change with time",
+  "EEE 101>EEE 105":"the same circuit laws and theorems, now applied to AC",
+  "MATH 159>EEE 105":"complex numbers, which phasors are built on",
+  "EEE 101>EEE 201":"circuit laws and theorems, to analyse diode and transistor circuits",
+  "EEE 101>EEE 203":"circuit analysis, applied to transformer and motor equivalent circuits",
+  "EEE 105>EEE 203":"AC circuits and AC power, since machines run on AC",
+  "PHY 165>EEE 203":"Faraday's law of induction, which transformers and motors work on",
+  "EEE 101>EEE 205":"circuit analysis for machine equivalent circuits",
+  "EEE 105>EEE 205":"AC and three-phase circuits",
+  "EEE 203>EEE 205":"machine basics from Energy Conversion I",
+  "EEE 101>EEE 207":"circuit analysis",
+  "EEE 105>EEE 207":"frequency response and AC analysis",
+  "EEE 201>EEE 207":"transistors and amplifiers, which op-amps are made from",
+  "MATH 159>EEE 209":"vector calculus, the language of fields and waves",
+  "EEE 101>EEE 211":"circuits, used as examples of systems",
+  "EEE 105>EEE 211":"AC analysis and frequency response, which signals and systems generalise",
+  "MATH 257>EEE 211":"differential equations, which describe systems",
+  "EEE 201>EEE 303":"transistors, used as switches in logic gates",
+  "EEE 207>EEE 303":"analog circuits that digital circuits are built from",
+  "EEE 101>EEE 305":"circuit analysis for power networks",
+  "EEE 105>EEE 305":"three-phase circuits and AC power",
+  "EEE 203>EEE 305":"transformers in the network",
+  "EEE 205>EEE 305":"generators in the network",
+  "PHY 165>EEE 307":"atomic and modern physics",
+  "EEE 101>EEE 309":"circuits used in transmitters and receivers",
+  "EEE 105>EEE 309":"AC circuits and filters",
+  "EEE 201>EEE 309":"amplifiers in communication circuits",
+  "EEE 207>EEE 309":"op-amp and oscillator circuits",
+  "EEE 211>EEE 309":"signals, the Fourier transform and bandwidth",
+  "EEE 211>EEE 311":"continuous-time signals and the Fourier and Laplace transforms",
+  "EEE 201>EEE 313":"how diodes and transistors behave in circuits",
+  "EEE 307>EEE 313":"semiconductor physics",
+  "EEE 101>EEE 315":"circuit analysis",
+  "EEE 105>EEE 315":"AC and three-phase circuits",
+  "EEE 201>EEE 315":"diodes and transistors, now used as power switches",
+  "EEE 211>EEE 317":"Laplace transforms and transfer functions",
+  "EEE 311>EEE 317":"discrete-time systems, for digital control",
+  "EEE 303>EEE 415":"logic circuits, the building blocks of a processor",
+  "EEE 309>EEE 439":"analog communication basics",
+  "EEE 211>EEE 439":"signals and systems"
+};
+const ELT={"EEE 411":"Power System II","EEE 417":"Random Signals and Processes","EEE 421":"Control System II","EEE 425":"Biomedical Signals, Instrumentation and Measurement","EEE 431":"Digital Signal Processing II","EEE 433":"Microwave Engineering","EEE 435":"Optical Communications","EEE 437":"Wireless Communications","EEE 441":"Telecommunication Engineering","EEE 443":"Radar and Satellite Communications","EEE 445":"Multimedia Communications","EEE 447":"Digital Image Processing","EEE 449":"Information and Coding Theory","EEE 451":"Processing and Fabrication Technology","EEE 455":"Compound Semiconductor Devices","EEE 459":"Optoelectronics","EEE 461":"Semiconductor and Nano Devices","EEE 463":"Nanoelectronics and Nanotechnology","EEE 467":"VLSI Circuits and Design","EEE 471":"Energy Conversion III","EEE 473":"Renewable Energy","EEE 475":"Power Plant Engineering","EEE 477":"Power System Protection","EEE 479":"Power System Reliability","EEE 481":"Power System Operation and Control","EEE 483":"High Voltage Engineering","EEE 487":"Nuclear Power Engineering","EEE 489":"Smart Grid","EEE 495":"Speech Communications","EEE 497":"Telecommunication Networks","EEE 499":"Wireless and Mobile Networks"};
+const ELN={"EEE 101":["EEE 471","EEE 477","EEE 483"],"EEE 105":["EEE 471","EEE 477","EEE 483"],"EEE 201":["EEE 467","EEE 425"],"EEE 207":["EEE 425"],"EEE 203":["EEE 411","EEE 471","EEE 473","EEE 475","EEE 481","EEE 487"],"EEE 205":["EEE 411","EEE 471","EEE 473","EEE 475","EEE 481","EEE 487"],"EEE 211":["EEE 417","EEE 421","EEE 431","EEE 443"],"EEE 309":["EEE 435","EEE 437","EEE 441","EEE 443","EEE 445","EEE 449","EEE 497","EEE 499"],"EEE 311":["EEE 417","EEE 431","EEE 443","EEE 447","EEE 495"],"EEE 307":["EEE 451","EEE 455","EEE 461","EEE 463"],"EEE 313":["EEE 451","EEE 455","EEE 459","EEE 463"],"EEE 305":["EEE 411","EEE 473","EEE 475","EEE 477","EEE 479","EEE 481","EEE 487","EEE 489"],"EEE 209":["EEE 433","EEE 435","EEE 437","EEE 441","EEE 455","EEE 459"],"EEE 317":["EEE 421"],"EEE 315":["EEE 489"],"EEE 439":["EEE 443"]};
+const CHAINS=[
+  ["Circuits → machines → power","Circuit analysis, then AC circuits, then transformers and motors, then generators, then whole power systems.",["EEE 101","EEE 105","EEE 203","EEE 205","EEE 305"],"the power electives"],
+  ["Circuits → electronics → digital → processors","From circuit laws to transistors and amplifiers, then to logic gates, then to microprocessors.",["EEE 101","EEE 201","EEE 207","EEE 303","EEE 415"],"the electronics electives"],
+  ["Signals → DSP → control","EEE 211 treats circuits as systems. DSP does the same with digital signals, and control uses both to design feedback.",["EEE 105","EEE 211","EEE 311","EEE 317"],"Control System II"],
+  ["Signals → communication","Signals and systems, then sending information by analog modulation, then by digital modulation.",["EEE 211","EEE 309","EEE 439"],"the communication electives"],
+  ["Physics → materials → devices","Modern physics, then how materials conduct, then how diodes and transistors work inside.",["PHY 165","EEE 307","EEE 313"],"the nano and device electives"],
+  ["Vector calculus → electromagnetics","Electric and magnetic fields and waves are written in vector calculus.",["MATH 159","EEE 209"],"the microwave, optics and wireless electives"]
+];
+const ekind=(a,b)=>{const e=E.find(x=>x[0]===a&&x[1]===b);return e?e[2]:null};
+const stat=(t,d)=>t<d.cur?"done":t===d.cur?"now":"";
+const pill=(c,d)=>{const n=NB[c];return`<a class="pill ${stat(n.t,d)}" href="#map-explore" data-c="${c}" title="${esc(n.title)}"><b>${c}</b><small>${TID[n.t]}</small></a>`};
+const cref=c=>NB[c]?`<a href="#map-explore" data-c="${c}">${c}</a>`:c;
 function mapHTML(part){
   const d=dv();
-  if(part==="groups")return`<section class="block"><div class="bhead"><h2>Which foundations each elective group asks for</h2><p>You take 25.5 elective credits (7 theory courses and 3 labs), and at least 5 of the courses must come from your major group.</p></div>
-  <div class="tbl"><table><thead><tr><th>Group</th><th>Courses</th><th>Foundations its courses list</th></tr></thead><tbody>
-  <tr><td>Power</td><td>14 (3 labs)</td><td>EEE 203, 205 and 305 (each named by 6–8 courses), EEE 315, MATH 357</td></tr>
-  <tr><td>Electronics</td><td>10 (3 labs)</td><td>EEE 201, 207, 307, 313, 209</td></tr>
-  <tr><td>Communication and signal processing</td><td>18 (3 labs)</td><td>EEE 211, 309, 311, 209, MATH 357</td></tr>
-  <tr><td>Interdisciplinary</td><td>11 (5 labs)</td><td>MATH 259, MATH 357, CSE 109, EEE 317 (AI and ML, robotics, control, biomedical, measurement, networks)</td></tr></tbody></table></div>
-  <div class="calls" style="margin-top:24px"><div class="call call-key"><span class="cico">${icon("bulb")}</span><div><b>Pick the group whose foundations you scored best in</b><p>${inp.goal==="industry"?"and that matches the jobs you want":"and that matches your thesis area"}. The same choice is better for your CG and for what comes after.</p></div></div></div>
-  <p class="note">Source: booklet §14.5, pp. 7–9 and 11; foundations from each course's "Knowledge required" line in Part C.</p></section>`;
-  return`${inShort([`This term's keystone: ${NOWK[d.cur][0]} (${NOWK[d.cur][1]}).`,"EEE 101 (14 later core courses) and EEE 105 (12) carry most of the degree; EEE 201 (7) and EEE 211 are next.","Click a course on the map to see everything that builds on it."])}
-  <figure class="fig"><div class="figtitle">Circuits I and II, then Electronics I and Signals: most of the degree builds on these four</div>
-  <div class="dleg"><span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2"/></svg>booklet names the course</span><span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2" opacity=".45"/></svg>booklet names the subject</span><span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg>my mapping of a topic to a course</span><span><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" rx="3" fill="none" stroke="var(--now)" stroke-width="2.5"/></svg>this term</span></div>
-  <div class="plot" id="dagBox" style="height:340px"><svg id="dag" class="ch" role="img" aria-label="Map of core EEE courses and the later courses that list them as required knowledge"></svg></div>
+  if(!sel||!NB[sel])sel=SELNOW[d.cur];
+  if(part==="explore")return exploreHTML(d);
+  if(part==="revise")return reviseHTML(d);
+  if(part==="groups")return groupsHTML();
+  return`${inShort(["Many courses use what you learned in earlier ones. This page shows which, using each course's \"Knowledge required\" line in the booklet.","BUET lets you register for almost any course without passing another first, but a weak earlier course makes the later one much harder.",`This term's key course is ${NOWK[d.cur][0]}.`])}
+  <section class="block"><div class="bhead"><h2>What "a course depends on another" means</h2><p>A later course uses ideas, methods or formulas that an earlier course teaches.</p></div>
+  <div class="cols">
+    <div class="panel"><h3>An example</h3><div class="line" style="margin:6px 0 12px">${pill("EEE 101",d)}<span class="arr">→</span>${pill("EEE 201",d)}</div><p>EEE 201 (Electronic Circuits I) analyses circuits that contain diodes and transistors. To do that it uses Kirchhoff's laws, nodal analysis and Thevenin's theorem, which you learn in EEE 101. If EEE 101 is weak, every EEE 201 problem takes longer.</p><p style="margin-top:10px">An arrow <b>A → B</b> means <b>B uses A</b>, so learn A well before B starts.</p></div>
+    <div class="panel"><h3>The official rule and the real one</h3><p>The booklet lists "Pre-requisite: None" for almost every course, so BUET won't stop you registering. Only three labs name one: EEE 306 needs EEE 305 (taking them together is fine), EEE 316 needs EEE 201 and EEE 207, and ME 268 needs ME 267.</p><p style="margin-top:10px">Each course also has a "Knowledge required" line naming the earlier courses it uses. That line is what this page follows.</p>${tags(["Booklet pp. 66–204"])}</div>
+  </div></section>
+  <section class="block"><div class="bhead"><h2>Six chains run through the degree</h2><p>Each chain is a run of courses where each one uses the one before it. Green is done, amber is this term. Click a course to see it in detail.</p></div>
+  <div class="chains">${CHAINS.map(c=>`<div class="chain"><h3>${c[0]}</h3><p>${c[1]}</p><div class="line">${c[2].map((x,i)=>(i?`<span class="arr${ekind(c[2][i-1],x)===2?" d":""}" title="${ekind(c[2][i-1],x)===2?"my match: the booklet names a topic, not this course":"the booklet names this link"}">→</span>`:"")+pill(x,d)).join("")}<span class="arr">→</span><span class="end">${c[3]}</span></div></div>`).join("")}</div>
+  <p class="note" style="margin-top:10px">A faded arrow is my own match: the booklet names a topic there (such as "Faraday's law" or "vector calculus") rather than the course, and I matched it to the course that teaches it.</p></section>
+  <section class="block"><div class="bhead"><h2>The courses the most later courses use</h2><p>Blue counts later core courses that use it, directly or through other courses. Orange counts electives that name it.</p></div>
+  <div class="legend"><span><i style="background:var(--s1)"></i>core courses that use it</span><span><i style="background:var(--s2)"></i>electives that name it</span></div>
+  <div class="brows">${REACH.map(r=>`<div class="brow"><span class="lab" ${r[0]===SELNOW[d.cur]?'style="color:var(--now)"':""}>${r[0]}</span><div class="btrack" style="width:${((r[1]+r[2])/17*100).toFixed(1)}%">${r[1]?`<b style="flex:${r[1]};background:var(--s1)" data-tip="${r[0]}: ${r[1]} later core courses use it"></b>`:""}${r[2]?`<b style="flex:${r[2]};background:var(--s2)" data-tip="${r[0]}: ${r[2]} electives name it"></b>`:""}</div><span class="val">${r[1]} + ${r[2]}</span></div>`).join("")}</div>
+  <p class="note" style="margin-top:10px">EEE 101 and EEE 105 (circuits) feed the most courses, then EEE 201 (electronics) and EEE 211 (signals). Source: booklet pp. 66–335, counted.</p></section>`;
+}
+function exploreHTML(d){
+  const groups=[...new Set(N.map(n=>n.t))].sort((a,b)=>a-b);
+  return`<div class="nbtn" style="margin-bottom:18px"><label class="fld" style="flex:1;min-width:240px">Pick a course<select class="inp" id="xsel">${groups.map(t=>`<optgroup label="${TID[t]}${t===d.cur?" (this term)":t<d.cur?" (done)":""}">${N.filter(n=>n.t===t).sort((a,b)=>a.r-b.r).map(n=>`<option value="${n.id}" ${n.id===sel?"selected":""}>${n.id} · ${esc(n.title)}</option>`).join("")}</optgroup>`).join("")}</select></label></div>
+  <div class="xcard" id="xcard"></div>
+  <figure class="fig"><div class="figtitle">The full map</div>
+  <div class="dleg"><span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="2"/></svg>the booklet names this link</span><span><svg width="34" height="10"><line x1="0" y1="5" x2="34" y2="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 3"/></svg>my match from a topic</span><span><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" rx="3" fill="var(--s1)"/></svg>big foundation (7+ courses use it)</span><span><svg width="16" height="14"><rect x="1" y="1" width="14" height="12" rx="3" fill="none" stroke="var(--now)" stroke-width="2.5"/></svg>this term</span></div>
+  <div class="plot" id="dagBox" style="height:340px"><svg id="dag" class="ch" role="img" aria-label="Map of core EEE courses and the later courses that use them"></svg></div>
   <p class="selinfo" id="selInfo" aria-live="polite"></p>
-  <figcaption>An arrow joins a course to each later core course whose "Knowledge required" line names it (booklet Part C, pp. 66–204). Dashed links are left out of the counts.</figcaption></figure>
-  <section class="block"><div class="bhead"><h2>Later courses that list each foundation</h2></div>
-  <div class="legend"><span><i style="background:var(--s1)"></i>core courses that build on it</span><span><i style="background:var(--s2)"></i>electives that name it</span></div>
-  <div class="brows">${REACH.map(r=>`<div class="brow"><span class="lab" ${r[0]===SELNOW[d.cur]?'style="color:var(--now)"':""}>${r[0]}</span><div class="btrack" style="width:${((r[1]+r[2])/17*100).toFixed(1)}%">${r[1]?`<b style="flex:${r[1]};background:var(--s1)" data-tip="${r[0]}: ${r[1]} later core courses build on it"></b>`:""}${r[2]?`<b style="flex:${r[2]};background:var(--s2)" data-tip="${r[0]}: ${r[2]} electives name it as required knowledge"></b>`:""}</div><span class="val">${r[1]} + ${r[2]}</span></div>`).join("")}</div>
-  <p class="note" style="margin-top:10px">Source: booklet pp. 66–335, counted.</p></section>`;
+  <figcaption>Each column is a term. Click a course to light up every later course that uses it, and to open its card above.</figcaption></figure>`;
+}
+function cardHTML(d){
+  const n=NB[sel],ci=CI[sel]||["",""],st=stat(n.t,d);
+  const needs=E.filter(e=>e[1]===sel).sort((a,b)=>NB[a[0]].t-NB[b[0]].t);
+  const users=E.filter(e=>e[0]===sel).sort((a,b)=>NB[a[1]].t-NB[b[1]].t);
+  const all=[...downs(sel,true)].filter(x=>x!==sel),el=ELN[sel]||[];
+  const tip=[];
+  if(all.length>=7)tip.push(`This is a big foundation: ${all.length} later core courses use it. Aim to understand it well, not just pass it.`);
+  else if(all.length>=2)tip.push(`${all.length} later core courses use it, so keep your notes and solved problems.`);
+  else if(el.length)tip.push(`Few core courses use it, but ${plural(el.length,"elective")} do, so it matters most if you pick that group.`);
+  if(st==="done"&&users.length)tip.push(`You've finished it. If it felt weak, revise it before ${TID[Math.min(...users.map(u=>NB[u[1]].t))]}.`);
+  else if(st==="now")tip.push("You're taking it this term.");
+  else if(st===""&&needs.length)tip.push(`Before it starts in ${TID[n.t]}, revise ${joinList([...new Set(needs.map(e=>e[0]))])}.`);
+  const li=(e,other)=>{const c=e[other],w=WHY[e[0]+">"+e[1]];return`<li>${cref(c)} <span class="note">${esc(NB[c]?NB[c].title:"")} · ${NB[c]?TID[NB[c].t]:""}</span><br>${w?esc(w[0].toUpperCase()+w.slice(1)):""}${e[2]===2?' <span class="tag e">my match</span>':""}</li>`};
+  return`<div class="xhead"><span class="tpill ${st}">${TID[n.t]}</span><div><h3>${n.id} · ${esc(n.title)}</h3><span class="xstat">${st==="done"?"done":st==="now"?"this term":"coming up"} · booklet p. ${n.p}</span></div></div>
+  <p class="xsum"><b>What you learn:</b> ${esc(ci[0])}</p>
+  <div class="cols">
+    <div class="panel"><h3>Uses these earlier courses</h3>${needs.length?`<ul class="xl">${needs.map(e=>li(e,0)).join("")}</ul>`:`<p>No earlier course at BUET. It starts from what you learned before university.</p>`}<p class="note" style="margin-top:10px">The booklet's "Knowledge required": ${esc(ci[1])}.</p></div>
+    <div class="panel"><h3>Prepares you for</h3>${users.length?`<ul class="xl">${users.map(e=>li(e,1)).join("")}</ul>`:`<p>No later core course names it directly.</p>`}<p style="margin-top:10px">${all.length?`Altogether, <b>${plural(all.length,"later core course")}</b> use it, directly or through others.`:""} ${el.length?`<b>${plural(el.length,"elective")}</b> name it: ${el.map(x=>`${x} ${esc(ELT[x]||"")}`).join(", ")}.`:""}</p></div>
+  </div>
+  ${tip.length?`<div class="calls" style="margin:18px 0 0"><div class="call call-key"><span class="cico">${icon("bulb")}</span><div><b>What to do</b><p>${esc(tip.join(" "))}</p></div></div></div>`:""}`;
+}
+function reviseHTML(d){
+  const rows=[];
+  for(let t=0;t<8;t++){
+    const m={};for(const e of E){const a=NB[e[0]],b=NB[e[1]];if(!a||!b||b.t!==t||a.t>=t)continue;(m[e[0]]=m[e[0]]||[]).push(e)}
+    rows.push([t,Object.entries(m).sort((x,y)=>NB[x[0]].t-NB[y[0]].t||x[0].localeCompare(y[0]))]);
+  }
+  const body=(t,list)=>{
+    if(t===0)return`<li>Nothing from BUET yet. EEE 101 uses calculus, which MATH 157 teaches in the same term, so keep up with MATH 157 from week 1.</li><li>Revise your HSC physics on electricity and your algebra.</li>`;
+    if(t===7)return`<li>Your electives decide this. Revise the courses your major group builds on (see Elective groups).</li><li>For the thesis, revise whatever your topic uses; your supervisor will tell you.</li>`;
+    if(!list.length)return`<li>No course this term names an earlier one.</li>`;
+    return list.map(([c,es])=>`<li>${cref(c)} <span class="note">${esc(NB[c].title)}</span>: used in ${es.map(e=>e[1]).join(", ")}${es.every(e=>e[2]===2)?' <span class="tag e">my match</span>':""}</li>`).join("");
+  };
+  return`${inShort(["Before a term starts, revise the earlier courses its courses use.",`Your next term is ${TID[d.cur]}.`,"Redo a few solved problems from each listed course; you don't need to reread everything."])}
+  <ol class="trail">${rows.map(([t,list])=>{const st=t<d.cur?"done":t===d.cur?"now":"";return`<li class="${st}"><span class="tn">${TID[t]}</span><div><h3>Before ${TID[t]}<small>${st==="done"?"done":st==="now"?"this term":""}</small></h3><ul>${body(t,list)}</ul></div></li>`}).join("")}</ol>`;
+}
+function groupsHTML(){
+  return`${inShort(["In L4 you pick 7 elective courses and 3 elective labs.","At least 5 of them must come from one group, called your major.","Each group builds on certain earlier courses; doing well in those makes the group easier."])}
+  <div class="tbl"><table><thead><tr><th>Group</th><th>What it's about</th><th>Builds on</th><th>Courses</th></tr></thead><tbody>
+  <tr><td>Power</td><td>Making, moving and controlling electrical power: power systems, protection, renewable energy, high voltage, smart grids</td><td>EEE 203, EEE 205, EEE 305, EEE 315, MATH 357</td><td>14 (3 labs)</td></tr>
+  <tr><td>Electronics</td><td>Making and designing chips and devices: fabrication, semiconductor and nano devices, optoelectronics, analog IC and VLSI design</td><td>EEE 201, EEE 207, EEE 307, EEE 313, EEE 209</td><td>10 (3 labs)</td></tr>
+  <tr><td>Communication and signal processing</td><td>Sending and processing information: wireless, optical and microwave links, DSP, image and speech processing, networks</td><td>EEE 211, EEE 309, EEE 311, EEE 209, MATH 357</td><td>18 (3 labs)</td></tr>
+  <tr><td>Interdisciplinary</td><td>AI and machine learning, robotics, control, biomedical signals, measurement and computer networks</td><td>MATH 259, MATH 357, CSE 109, EEE 317</td><td>11 (5 labs)</td></tr></tbody></table></div>
+  <div class="calls" style="margin-top:24px"><div class="call call-key"><span class="cico">${icon("bulb")}</span><div><b>Pick the group whose earlier courses you did best in</b><p>${inp.goal==="industry"?"and that matches the jobs you want":"and that matches the thesis topic you want"}. The same choice helps your CG and what comes after.</p></div></div></div>
+  <p class="note">Source: booklet §14.5, pp. 7–9 and 11; "builds on" comes from each elective's "Knowledge required" line in Part C.</p>`;
 }
 function drawDag(){
   const svg=$("dag");if(!svg)return;const W=svg.clientWidth;if(!W)return;const d=dv();
-  if(!sel||!N.some(n=>n.id===sel))sel=SELNOW[d.cur];
+  if(!sel||!NB[sel])sel=SELNOW[d.cur];
   const vert=W<640,pos={};let H,nw,nh=30;
   if(!vert){H=340;const cw=(W-16)/7;nw=Math.min(100,cw-16);N.forEach(n=>{const k=N.filter(x=>x.t===n.t).length,gap=(H-48)/4;pos[n.id]={x:8+cw*n.t+cw/2,y:36+(4-k)*gap/2+n.r*gap+gap/2}})}
   else{const rh=66;H=7*rh+10;nw=Math.min(92,(W-8-30)/4);N.forEach(n=>{const k=N.filter(x=>x.t===n.t).length,gw=(W-8)/k;pos[n.id]={x:4+gw*n.r+gw/2,y:28+n.t*rh+rh/2}})}
   $("dagBox").style.height=H+"px";
-  const on=sel?downs(sel):null;
+  const on=downs(sel,false);
   let h=`<defs>${["a0","a1"].map((id,i)=>`<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" style="fill:${i?"var(--s1)":"var(--faint)"}"/></marker>`).join("")}</defs>`;
   for(let t=0;t<7;t++){const isNow=t===d.cur;h+=vert?`<text x="4" y="${28+t*66+6}" style="${isNow?"fill:var(--now);":""}font-weight:700">${TID[t]}</text>`:`<text x="${8+(W-16)/7*t+(W-16)/14}" y="14" text-anchor="middle" style="${isNow?"fill:var(--now);":""}font-weight:700">${TID[t]}</text>`}
-  for(const e of E){const a=pos[e[0]],b=pos[e[1]];if(!a||!b)continue;const hot=on&&on.has(e[0])&&on.has(e[1]),dim=on&&!hot;let p;
+  for(const e of E){const a=pos[e[0]],b=pos[e[1]];if(!a||!b)continue;const hot=on.has(e[0])&&on.has(e[1]),dim=!hot;let p;
     if(!vert){if(Math.abs(a.x-b.x)<1){const s=b.y>a.y?1:-1;p=`M${a.x},${a.y+s*nh/2}L${b.x},${b.y-s*(nh/2+2)}`}else{const x1=a.x+nw/2,x2=b.x-nw/2-2,mx=(x1+x2)/2;p=`M${x1},${a.y}C${mx},${a.y} ${mx},${b.y} ${x2},${b.y}`}}
     else{if(Math.abs(a.y-b.y)<1){const s=b.x>a.x?1:-1;p=`M${a.x+s*nw/2},${a.y}L${b.x-s*(nw/2+2)},${b.y}`}else{const y1=a.y+nh/2,y2=b.y-nh/2-2,my=(y1+y2)/2;p=`M${a.x},${y1}C${a.x},${my} ${b.x},${my} ${b.x},${y2}`}}
-    h+=`<path d="${p}" fill="none" style="stroke:${hot?"var(--s1)":"var(--faint)"}" stroke-width="${hot?2.2:e[2]===2?1.3:1.6}" ${e[2]===2?'stroke-dasharray="4 3"':""} opacity="${dim?.15:hot?1:e[2]===1?.45:.8}" marker-end="url(#a${hot?1:0})"/>`}
-  for(const n of N){const p=pos[n.id],isOn=!on||on.has(n.id),strong=n.reach>=7,mid=n.reach>=2&&n.reach<7,isNow=n.t===d.cur;
-    const fill=strong?"var(--s1)":mid?"color-mix(in srgb,var(--s1) 28%,var(--surface))":"var(--surface)",stroke=isNow?"var(--now)":n.id===sel?"var(--ink)":strong?"var(--s1)":"var(--line-strong)";
-    h+=`<g data-id="${n.id}" tabindex="0" role="button" aria-pressed="${n.id===sel}" aria-label="${esc(n.id+", "+n.title+", "+TID[n.t]+": "+n.reach+" later core courses build on it")}" style="cursor:pointer;opacity:${isOn?1:.3}" data-tip="${esc(n.id+" · "+n.title+" ("+TID[n.t]+"). "+n.reach+" later core courses build on it. Booklet p. "+n.p)}"><rect x="${p.x-nw/2}" y="${p.y-nh/2}" width="${nw}" height="${nh}" rx="7" style="fill:${fill};stroke:${stroke}" stroke-width="${isNow||n.id===sel?2.6:1.2}"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" style="stroke:none;font-weight:700;fill:${strong?"#fff":"var(--ink)"}">${n.id}</text></g>`}
+    h+=`<path d="${p}" fill="none" style="stroke:${hot?"var(--s1)":"var(--faint)"}" stroke-width="${hot?2.2:1.4}" ${e[2]===2?'stroke-dasharray="4 3"':""} opacity="${dim?.18:1}" marker-end="url(#a${hot?1:0})"/>`}
+  for(const n of N){const p=pos[n.id],isOn=on.has(n.id),strong=n.reach>=7,mid=n.reach>=2&&n.reach<7,isNow=n.t===d.cur;
+    const fill=strong?"var(--s1)":mid?"color-mix(in srgb,var(--s1) 28%,var(--surface))":"var(--surface)",stroke=n.id===sel?"var(--ink)":isNow?"var(--now)":strong?"var(--s1)":"var(--line-strong)";
+    h+=`<g data-id="${n.id}" tabindex="0" role="button" aria-pressed="${n.id===sel}" aria-label="${esc(n.id+", "+n.title+", "+TID[n.t])}" style="cursor:pointer;opacity:${isOn?1:.35}" data-tip="${esc(n.id+" · "+n.title+" ("+TID[n.t]+")")}"><rect x="${p.x-nw/2}" y="${p.y-nh/2}" width="${nw}" height="${nh}" rx="7" style="fill:${fill};stroke:${stroke}" stroke-width="${isNow||n.id===sel?2.8:1.2}"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" style="stroke:none;font-weight:700;fill:${strong?"#fff":"var(--ink)"}">${n.id}</text></g>`}
   svg.innerHTML=h;
-  const s=N.find(n=>n.id===sel);
-  if(s){const strict=downs(sel,true),list=[...strict].filter(x=>x!==sel).sort(),extra=[...downs(sel,false)].filter(x=>!strict.has(x)).sort();$("selInfo").innerHTML=`<b>${esc(s.id)} ${esc(s.title)}</b> (${TID[s.t]}): ${list.length?`${plural(list.length,"later core course")} build on it: ${list.join(", ")}.`:"no later core course names it, but electives may (see the bars below)."}${extra.length?` My dashed mapping also links ${extra.join(", ")}.`:""}`}
-  else $("selInfo").textContent="Click a course to see what builds on it.";
+  const s=NB[sel],strict=downs(sel,true),list=[...strict].filter(x=>x!==sel).sort(),extra=[...on].filter(x=>!strict.has(x)).sort();
+  $("selInfo").innerHTML=`<b>${esc(s.id)} ${esc(s.title)}</b> (${TID[s.t]}): ${list.length?`${plural(list.length,"later core course")} use it: ${list.join(", ")}.`:"no later core course names it."}${extra.length?` My topic matches add ${extra.join(", ")}.`:""}`;
 }
-function bindMap(){const svg=$("dag");if(!svg)return;
-  const pick=g=>{if(!g)return;sel=sel===g.dataset.id?"":g.dataset.id;drawDag()};
-  svg.addEventListener("click",e=>pick(e.target.closest("g[data-id]")));
-  svg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e.target.closest("g[data-id]"))}});
-  observe(svg,drawDag);}
+function bindMap(part){
+  const d=dv();
+  const showCard=()=>{const c=$("xcard");if(c){c.innerHTML=cardHTML(d);const s=$("xsel");if(s)s.value=sel}};
+  const svg=$("dag");
+  if(svg){
+    const pick=g=>{if(!g)return;sel=g.dataset.id;showCard();drawDag();$("xcard").scrollIntoView({behavior:"smooth",block:"start"})};
+    svg.addEventListener("click",e=>pick(e.target.closest("g[data-id]")));
+    svg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e.target.closest("g[data-id]"))}});
+    $("xsel").addEventListener("change",e=>{sel=e.target.value;showCard();drawDag()});
+    showCard();observe(svg,drawDag);
+  }
+}
 
 /* ---------- workload ---------- */
 const LABS=[["L1-T1","EEE 102","Set by the instructor: lab tasks, tests, reports, viva, quiz",68],["L1-T1","CSE 110","Lab and home assignments 60%, final quiz 30%",73],["L1-T1","CE 106","Quizzes 40%, assignments 30%, class assessment 20%",76],["L1-T2","EEE 106","Set by the instructor: lab tasks, tests, reports, viva, quiz",88],["L1-T2","PHY 102","Continuous assessment (viva, reports) 70%, final quiz 20%",94],["L1-T2","CHEM 114","Out of 150: practical final 40, quiz 40, reports 30, viva 20, attendance 20",98],["L2-T1","EEE 202","Hardware 50% and simulation 50%",112],["L2-T1","EEE 212","Group project plus lab work; split set by the instructor",119],["L2-T1","HUM 272","Final reading and writing test 70%",127],["L2-T2","EEE 206","Group project plus lab work; split set by the instructor",133],["L2-T2","EEE 208","Group project (op-amp, diode, BJT, MOSFET circuits); split set by the instructor",137],["L2-T2","ME 268","Continuous assessment 50%, final quiz 40%",145],["L3-T1","EEE 306","Final project 50%; lab test, viva and quiz 30%",152],["L3-T1","EEE 310","Final project 50%; lab test, viva and quiz 30%",160],["L3-T1","EEE 312","Final project 40%; lab test, viva and quiz 40%",165],["L3-T2","EEE 304","Final project 50%; lab test, viva and quiz 30%",173],["L3-T2","EEE 316","Final project 45%, final quiz 25%",180],["L3-T2","EEE 318","Group control-system project; split set by the instructor",185],["L4-T1","EEE 416","Final project 50%; lab test, viva and quiz 30%",197],["L4-T2","EEE 414","Building design project 50%, quiz 20%, assignment 20%",190],["L4","EEE 400 thesis","Proposal, progress and final presentations plus the thesis book; marks set by BUGS","202–204"]];
@@ -995,7 +1164,7 @@ function strats(d){
   return[
     {tag:"Recommended",n:"Foundation first",pace:d.rec,h:[ch,h,20,4,2],rec:1,
      target:`${f2(d.rec)} or better every term. That's ${mixTxt(d.rec)}.`,
-     how:`Spend the deepest hours on the keystones (${KEYW[d.cur]}). Keep full attendance and sit every class test. Treat A+ as the normal grade for a lab. Start finals prep on the first day of recess.`,
+     how:`Spend the deepest hours on the key courses (${KEYW[d.cur]}). Keep full attendance and sit every class test. Treat A+ as the normal grade for a lab. Start finals prep on the first day of recess.`,
      beyond:ind?"In L1–L2, one small project a term. In L3, an internship or industry project. In L4, a practical thesis.":"In L1–L2, reading and department seminars. In L3, a small project with a faculty member. In L4, a thesis aimed at a paper.",
      cost:"Club leadership and competitions mostly wait until L3, and work outside the syllabus starts late.",risk:"Moderate",
      sw:`If a term comes in more than 0.10 under ${f2(d.rec)}, switch to the recovery protocol. After two terms well above it with time to spare, add hours from the third plan.`},
@@ -1007,7 +1176,7 @@ function strats(d){
      sw:"If you sleep under 6.5 hours for two weeks, or a term misses the pace, drop to the recommended plan."},
     {tag:"Alternative",n:early.n,pace:d.lo,h:[ch,h,17,4,7],
      target:`${f2(d.lo)} or better every term, with outside hours protected.`,
-     how:"Protect the keystones and the labs, and take the outside hours from general self-study. Choose your major group early so electives and outside work line up.",
+     how:"Protect the key courses and the labs, and take the outside hours from general self-study. Choose your major group early so electives and outside work line up.",
      beyond:early.b,
      cost:fall>0.0005?`Your target, by about ${f2(fall)}, and the buffer against a bad term.`:"Little: it still reaches your target, with less buffer.",risk:"Moderate to high",
      sw:"If there's no concrete result by the end of L3-T2, return to the recommended pace for L4."},
@@ -1047,7 +1216,7 @@ function rhythmHTML(part){
     <div class="check">${WEEK.map((it,i)=>`<label><input type="checkbox" data-w="${i}" ${ticks["w"+i]?"checked":""}><span>${it}</span></label>`).join("")}</div>
     <div class="nbtn" style="margin-top:14px"><button class="btn" type="button" id="wreset">Start a new week</button><span class="note">Ticks are saved in this browser.</span></div></section>`}
   const ph=[["Weeks 1–14: classes",["Attend at least 90% of every course for the full 10 marks. Each 5% lower costs a mark, and below 60% you can't sit the final. (BUET rules §11.1, §26.1)","An n-credit course sets n+1 class tests and counts the best n. Keep the spare for a sick day; don't plan to skip it. (§11)","Review each lecture the same day and do one problem set per theory course a week. (Estimate)","Write lab reports within 48 hours. From L2, set your own project deadline a week before the real one. (General, verify)"].concat(h?[`Keep your ${plural(h,"fixed hour")} on set days, away from class-test days. (Suggestion)`]:[])],
-    ["Weeks 15–16: recess",["This is the 70% part. Give each theory course about 2.5 days: one full pass, then timed past BUET papers. (Estimate)",`Start with this term's keystone: ${NOWK[d.cur][0]}.`].concat(h?[`Ask for a break from tuition or other commitments over recess and finals: that gives you back about ${h*4} hours. (Suggestion)`]:[])],
+    ["Weeks 15–16: recess",["This is the 70% part. Give each theory course about 2.5 days: one full pass, then timed past BUET papers. (Estimate)",`Start with this term's key course: ${NOWK[d.cur][0]}.`].concat(h?[`Ask for a break from tuition or other commitments over recess and finals: that gives you back about ${h*4} hours. (Suggestion)`]:[])],
     ["Weeks 17–18: finals",["Use each gap between papers for one course. The day before a paper is for past questions and a formula sheet, not new topics. (General, verify)","Sleep at least 7 hours and skip all-nighters."]],
     ["Between terms",["Read next term's \"Knowledge required\" lines in the booklet's Part C and redo problems from the courses they name."]]];
   return`${inShort(["Weeks 1–14 earn the 30% of each theory course outside the final, plus the labs.","The 2-week recess is for the 70% final; protect it.","Tick the weekly checklist in part 2 to keep the habits going."])}
@@ -1134,7 +1303,7 @@ function rulesHTML(){return`${inShort(["Grades, retakes, Honours and the Dean's 
 const SRC=[["BUET EEE: undergraduate rules and regulations","The grade scale, attendance marks, class-test rule, retakes, probation, Honours and the Dean's List.","https://eee.buet.ac.bd/academics/undergraduate/rules/BUET_EEE_UG_2020_RULES_N_REGULATIONS.pdf"],["BUET CSE: undergraduate academic evaluation","A cross-check of the grade scale, the 10/20/70 split and the improvement rules.","https://cse.buet.ac.bd/academics/ug_eval"],["BUET CSE: scholarships and funds","A cross-check that Honours starts at a CGPA of 3.75.","https://cse.buet.ac.bd/academics/fund"],["BUET CSE: undergraduate program","The \"average of 3.75 over two terms\" wording of the Dean's List.","https://cse.buet.ac.bd/home/ug"],["BUET EEE: undergraduate page","Where the department posts its curriculum and rules.","https://eee.buet.ac.bd/academics/undergraduate"]];
 function sourcesHTML(){const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
   return`<div class="cols" style="margin-bottom:56px">
-  <div class="panel good"><h3>${icon("good")}What was checked</h3><ul class="notes"><li>The 8 term totals (19.5 × 7 + 21) add up to 157.5, matching §14.8. Theory 117, labs 34.5 and thesis 6 also add up to 157.5.</li><li>The category totals (12 + 15 + 10.5 + 75 + 25.5 + 13.5 + 6) match §14.8 and the course lists in §14.</li><li>Worked example the simulator reproduces: (19.5 × 3.60 + 138 × 3.80) ÷ 157.5 = 594.6 ÷ 157.5 = 3.775.</li><li>Keystone counts follow the booklet's "Knowledge required" lines in Part C. Dashed links are left out.</li></ul></div>
+  <div class="panel good"><h3>${icon("good")}What was checked</h3><ul class="notes"><li>The 8 term totals (19.5 × 7 + 21) add up to 157.5, matching §14.8. Theory 117, labs 34.5 and thesis 6 also add up to 157.5.</li><li>The category totals (12 + 15 + 10.5 + 75 + 25.5 + 13.5 + 6) match §14.8 and the course lists in §14.</li><li>Worked example the simulator reproduces: (19.5 × 3.60 + 138 × 3.80) ÷ 157.5 = 594.6 ÷ 157.5 = 3.775.</li><li>Course-map counts follow the booklet's "Knowledge required" lines in Part C. Links I matched from a topic are left out of the counts.</li></ul></div>
   <div class="panel warn"><h3>${icon("alert")}Where the booklet disagrees with itself</h3><ul class="notes"><li>The example in §13.6 uses 160 total credits, while §13.3 and §14.8 say 157.5. BUET's rules say at least 157.</li><li>EEE 310 is a 1.5-credit lab but is typed "Compulsory, Theory" on p. 160.</li><li>EEE 426 has a description on p. 224 but is missing from the elective list in §14.5.</li><li>Some names differ between sections, for example "Electrical Circuit 1" in §15 and "Electrical Circuits I" in §14.</li></ul></div>
   <div class="panel"><h3>Assumptions</h3><ul class="notes"><li>BUET-wide rules come from the EEE department's posted rules (2020 edition), cross-checked with BUET CSE's pages; the 2023 booklet doesn't restate them.</li><li>Weekly hours, the workload index and the "math-heavy" tags are estimates, not booklet data.</li><li>L4 figures leave out electives, which students choose later.</li><li>Points marked "General, verify" or "Suggestion" are not from the booklet.</li></ul></div>
   <div class="panel"><h3>The booklet</h3><p>OBE Curriculum for the Undergraduate Program, Department of EEE, BUET (February 2023). Page numbers in this guide are printed page numbers; the PDF page is the printed page + 3.</p></div>
@@ -1194,6 +1363,7 @@ document.addEventListener("pointermove",e=>{if(!tip.hidden)place(e)});
 const totop=$("totop");totop.addEventListener("click",()=>window.scrollTo({top:0}));
 window.addEventListener("scroll",()=>{totop.hidden=window.scrollY<700;tip.hidden=true},{passive:true});
 $("skip").addEventListener("click",()=>{const h=document.querySelector("#view h1");if(h){h.focus({preventScroll:true});h.scrollIntoView()}});
+document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("a[data-c]");if(!a||!NB[a.dataset.c])return;e.preventDefault();sel=a.dataset.c;if(location.hash==="#map-explore")route();else location.hash="map-explore"});
 window.addEventListener("hashchange",route);
 applySettings();
 route();
