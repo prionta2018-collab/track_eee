@@ -1,8 +1,10 @@
 # Track EEE
 
-A free CGPA planner for BUET Electrical and Electronic Engineering (EEE) students, built in the style of [Research Trail](https://prionta2018-collab.github.io/research-trail/).
+A free CGPA planner for BUET Electrical and Electronic Engineering (EEE) students.
 
-Enter your current CGPA, the last term you finished and your target CGPA. Every page then recalculates from your own numbers.
+Developed by Prionta (2506066).
+
+Enter your current CGPA, the last term you finished and your target CGPA. Freshers who haven't finished a term yet can choose "None yet: starting L1-T1" and plan from their target alone. Every page then recalculates from your own numbers.
 
 ## Features
 

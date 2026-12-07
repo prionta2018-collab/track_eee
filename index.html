@@ -16,10 +16,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* VOICE everyday study tool for BUET EEE students, in Research Trail's field-guide voice
+/* VOICE everyday study tool for BUET EEE students, in a calm field-guide voice
    IDEA a field guide to the degree: navy sidebar, one idea per page, numbered parts, a checklist you tick
    PICTURE the closing-window chart on the overview, driven by the student's own numbers
-   COLOUR Research Trail's paper, ink and blue accent; amber marks "this term"; charts use a validated blue-led palette
+   COLOUR white paper, navy ink and one blue accent; amber marks "this term"; charts use a validated blue-led palette
    TYPE Fraunces for titles, Atkinson Hyperlegible for text, IBM Plex Mono for small labels
    LAYOUT 280px sidebar with a "your numbers" card and a reading column up to 960px; under 900px a top bar with chips */
 body{margin:0}img{max-width:100%}
@@ -445,6 +445,7 @@ h1[tabindex="-1"]:focus{outline:none}
 @container (max-width:400px){.ngrid{grid-template-columns:minmax(0,1fr)}}
 .ngrid label,.fld{display:flex;flex-direction:column;gap:6px;font-weight:700;font-size:.92rem;line-height:1.3}
 .ngrid label small,.fld small{font-weight:400;color:var(--faint);font-size:.8rem}
+.ngrid label .inp{margin-top:auto}
 .inp{font:inherit;font-size:1rem;width:100%;padding:9px 12px;border-radius:10px;border:1.5px solid var(--line-strong);background:var(--surface);color:var(--ink);min-height:44px}
 .inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
 .inp[aria-invalid="true"]{border-color:var(--warn)}
@@ -602,8 +603,8 @@ table.t2 td:first-child{white-space:normal}
     <div class="wrap" id="view"><p class="lede" style="margin-top:40px">Loading your plan…</p></div>
     <div class="wrap">
       <footer class="sitefoot">
-        <div><b>Track EEE</b><span>A free CGPA planner for BUET EEE students, built in the style of Research Trail.</span></div>
-        <div><p>Built from the EEE department's OBE curriculum booklet (February 2023) and BUET's undergraduate rules. It is not an official BUET document, so check any rule with your adviser before you rely on it.</p><p class="note">Your numbers, ticks and settings are saved only in this browser. Made by <a href="https://github.com/prionta2018-collab">prionta2018-collab</a> · <a href="https://github.com/prionta2018-collab/track_eee">Source on GitHub</a> · <a href="https://prionta2018-collab.github.io/research-trail/">Research Trail</a></p></div>
+        <div><b>Track EEE</b><span>Developed by Prionta (2506066)</span></div>
+        <div><p>Built from the EEE department's OBE curriculum booklet (February 2023) and BUET's undergraduate rules. It is not an official BUET document, so check any rule with your adviser before you rely on it.</p></div>
       </footer>
     </div>
   </main>
@@ -653,7 +654,7 @@ const tags=a=>`<div class="tags">${a.map(t=>`<span class="tag${/Estimate|General
 
 /* ---------- saved state (this browser only) ---------- */
 const EX={cg:3.6,k:1,tgt:3.75,goal:"research",hrs:6,ex:true};
-const sane=o=>{o=o&&typeof o==="object"?o:{};return{cg:num(o.cg,0,4,EX.cg),k:Math.round(num(o.k,1,7,1)),tgt:num(o.tgt,2,4,3.75),goal:GOALS[o.goal]?o.goal:"undecided",hrs:Math.round(num(o.hrs,0,80,0)),ex:!!o.ex}};
+const sane=o=>{o=o&&typeof o==="object"?o:{};return{cg:num(o.cg,0,4,EX.cg),k:Math.round(num(o.k,0,7,1)),tgt:num(o.tgt,2,4,3.75),goal:GOALS[o.goal]?o.goal:"undecided",hrs:Math.round(num(o.hrs,0,80,0)),ex:!!o.ex}};
 const old=store.get("eee-cg-plan");
 let inp=store.get("te-in");
 if(!inp&&old&&typeof old.g1==="number")inp={cg:old.g1,k:1,tgt:old.tgt||3.75,goal:"research",hrs:9,ex:false};
@@ -666,7 +667,7 @@ let ticks=store.get("te-ticks")||{};
 
 /* ---------- the numbers everything uses ---------- */
 function dv(){
-  const k=inp.k,done=CUM[k-1],rem=TOT-done,left=8-k,pts=inp.cg*done;
+  const k=inp.k,done=k?CUM[k-1]:0,rem=TOT-done,left=8-k,pts=k?inp.cg*done:0;
   const need=T=>(TOT*T-pts)/rem;
   const n=need(inp.tgt),nc=clamp(n,0,4);
   const rec=Math.min(4,Math.ceil((nc+0.025)*20-1e-9)/20);
@@ -674,9 +675,10 @@ function dv(){
     rec,hi:Math.min(4,Math.round((rec+0.1)*100)/100),lo:Math.max(0,Math.round((nc-0.05)*100)/100),out:n>4.00001};
 }
 const proj=(d,p)=>(d.pts+p*d.rem)/TOT;
-const NOWK={1:["EEE 105","12 of the 16 core EEE theory courses after it build on it"],2:["EEE 201 and EEE 211","EEE 201 feeds 7 later core courses; EEE 211 feeds 4 and is named by 4 electives"],3:["EEE 207 and EEE 209","EEE 207 feeds 4 later core courses, and 6 electives name EEE 209"],4:["EEE 309, EEE 311 and EEE 305","8, 5 and 8 electives name them as required knowledge"],5:["EEE 317 and EEE 303","EEE 303 leads to EEE 415 and EEE 317 to Control System II; you also pick your major group"],6:["the thesis and your first electives","21 credits, the heaviest term by credit"],7:["the thesis and four electives","your last term"]};
-const KEYW={1:"EEE 105 now, then EEE 201 and EEE 211",2:"EEE 201 and EEE 211 now, then EEE 207 and EEE 209",3:"EEE 207 and EEE 209 now, then EEE 309 and EEE 311",4:"EEE 309, EEE 311 and EEE 305 now",5:"EEE 317 and EEE 303 now, then EEE 415",6:"the thesis, EEE 415 and EEE 439",7:"the thesis and your electives"};
-const SELNOW={1:"EEE 105",2:"EEE 201",3:"EEE 207",4:"EEE 309",5:"EEE 317",6:"EEE 415",7:"EEE 439"};
+const CUMd=j=>j?CUM[j-1]:0,TLAB=j=>j?TID[j-1]:"start";
+const NOWK={0:["EEE 101","14 of the 17 core EEE theory courses after it build on it, and MATH 157 and MATH 159 carry the calculus it uses"],1:["EEE 105","12 of the 16 core EEE theory courses after it build on it"],2:["EEE 201 and EEE 211","EEE 201 feeds 7 later core courses; EEE 211 feeds 4 and is named by 4 electives"],3:["EEE 207 and EEE 209","EEE 207 feeds 4 later core courses, and 6 electives name EEE 209"],4:["EEE 309, EEE 311 and EEE 305","8, 5 and 8 electives name them as required knowledge"],5:["EEE 317 and EEE 303","EEE 303 leads to EEE 415 and EEE 317 to Control System II; you also pick your major group"],6:["the thesis and your first electives","21 credits, the heaviest term by credit"],7:["the thesis and four electives","your last term"]};
+const KEYW={0:"EEE 101 now, then EEE 105",1:"EEE 105 now, then EEE 201 and EEE 211",2:"EEE 201 and EEE 211 now, then EEE 207 and EEE 209",3:"EEE 207 and EEE 209 now, then EEE 309 and EEE 311",4:"EEE 309, EEE 311 and EEE 305 now",5:"EEE 317 and EEE 303 now, then EEE 415",6:"the thesis, EEE 415 and EEE 439",7:"the thesis and your electives"};
+const SELNOW={0:"EEE 101",1:"EEE 105",2:"EEE 201",3:"EEE 207",4:"EEE 309",5:"EEE 317",6:"EEE 415",7:"EEE 439"};
 function letterBand(t){const G=[["A+",4],["A",3.75],["A−",3.5],["B+",3.25],["B",3],["B−",2.75],["C+",2.5],["C",2.25],["D",2]];
   if(t>=3.97)return"A+";for(let i=1;i<G.length;i++){const u=G[i-1],l=G[i];if(t>=l[1]){if(u[1]-t<0.05)return u[0];if(t-l[1]<0.05)return l[0];return`between ${l[0]} and ${u[0]}`}}return"below D"}
 const mixTxt=p=>{const t=(p*19.5-4.5*4)/15;return t>4?"more than A+ across theory even with A+ labs, which is not possible":`about ${f2(Math.max(0,t))} across theory courses (${letterBand(t)}) if every lab is A+`};
@@ -684,18 +686,19 @@ const mixTxt=p=>{const t=(p*19.5-4.5*4)/15;return t>4?"more than A+ across theor
 function finding(d){
   if(d.out)return`${f2(inp.tgt)} is out of reach: the highest CGPA still possible is ${f2(d.max)}.`;
   if(d.n<=0)return`You have already secured ${f2(inp.tgt)}. Set a higher target to plan against.`;
+  if(d.k===0)return`To finish at ${f2(inp.tgt)}, average ${f2(d.n)} in each of your 8 terms, starting with L1-T1.`;
   return d.left===1?`To reach ${f2(inp.tgt)}, score ${f2(d.n)} in your last term.`:`To reach ${f2(inp.tgt)}, average ${f2(d.n)} in each of your ${plural(d.left,"term")} left.`;
 }
 function pline(){
   const g={research:"a research goal",higher:"a plan for higher studies abroad",industry:"an industry-job goal",undecided:""}[inp.goal];
-  const p=[`a CGPA of <b>${f2(inp.cg)}</b> after <b>${TID[inp.k-1]}</b>`,`a target of <b>${f2(inp.tgt)}</b>`];
+  const p=[inp.k?`a CGPA of <b>${f2(inp.cg)}</b> after <b>${TID[inp.k-1]}</b>`:`a fresher <b>starting L1-T1</b>`,`a target of <b>${f2(inp.tgt)}</b>`];
   if(g)p.push(`<b>${g}</b>`);
   if(inp.hrs>0)p.push(`<b>${plural(inp.hrs,"hour")}</b> of fixed commitments a week`);
   return`${inp.ex?"Example numbers. ":""}B.Sc. EEE, BUET. Built from the department's OBE curriculum booklet (Feb 2023) and BUET's undergraduate rules, for ${joinList(p)}.`;
 }
 function shortList(d){
   const out=[];
-  out.push(d.out?`Your target is out of reach; the best you can still finish with is ${f2(d.max)}.`:`Average ${f2(d.n)} a term to finish at ${f2(inp.tgt)}. The highest CGPA still possible is ${f2(d.max)}.`);
+  out.push(d.k===0?`Average ${f2(d.n)} a term to finish at ${f2(inp.tgt)}. Every term carries about an eighth of your CGPA, so L1-T1 counts as much as L4-T2.`:d.out?`Your target is out of reach; the best you can still finish with is ${f2(d.max)}.`:`Average ${f2(d.n)} a term to finish at ${f2(inp.tgt)}. The highest CGPA still possible is ${f2(d.max)}.`);
   if(inp.tgt<3.75)out.push(d.n75>4?"Honours (3.75) is out of reach from here.":`Honours (3.75) would take ${f2(d.n75)} a term, ${f2(d.n75-d.n)} more than your target.`);
   else if(inp.tgt===3.75)out.push("Your target is the Honours line: BUET awards Honours at a final CGPA of 3.75 or better.");
   else out.push(`Your target clears the Honours line (3.75), which alone would need ${f2(Math.max(0,d.n75))} a term.`);
@@ -744,7 +747,7 @@ function renderNav(cur){
 }
 function renderMine(){
   const d=dv();
-  $("mine").innerHTML=`<small>${inp.ex?"Example numbers":"Your numbers"}</small><b>${f2(inp.cg)} → ${f2(inp.tgt)}</b><span>after ${TID[inp.k-1]} · ${d.out?"target out of reach":d.n<=0?"target secured":"need "+f2(d.n)+" a term"}</span><span style="color:var(--accent)">Edit on the overview →</span>`;
+  $("mine").innerHTML=`<small>${inp.ex?"Example numbers":"Your numbers"}</small><b>${inp.k?f2(inp.cg)+" → "+f2(inp.tgt):"Target "+f2(inp.tgt)}</b><span>${inp.k?"after "+TID[inp.k-1]:"fresher, starting L1-T1"} · ${d.out?"target out of reach":d.n<=0?"target secured":"need "+f2(d.n)+" a term"}</span><span style="color:var(--accent)">Edit on the overview →</span>`;
 }
 
 /* ---------- overview ---------- */
@@ -758,15 +761,15 @@ function homeHTML(){
   <form class="numbers" id="nums" novalidate>
     <div class="nhead"><b>Your numbers</b><span class="exb" id="exb">Example: type yours</span></div>
     <div class="ngrid">
-      <label>Current CGPA<input class="inp" id="in-cg" type="number" inputmode="decimal" min="0" max="4" step="0.01" placeholder="e.g. 3.62" value="${f2(inp.cg)}"></label>
-      <label>Last term finished<select class="inp" id="in-k">${TID.slice(0,7).map((t,i)=>`<option value="${i+1}" ${i+1===inp.k?"selected":""}>${t} (${plural(i+1,"term")} done)</option>`).join("")}</select></label>
+      <label>Last term finished<select class="inp" id="in-k"><option value="0" ${inp.k===0?"selected":""}>None yet: starting L1-T1 (fresher)</option>${TID.slice(0,7).map((t,i)=>`<option value="${i+1}" ${i+1===inp.k?"selected":""}>${t} (${plural(i+1,"term")} done)</option>`).join("")}</select></label>
+      <label>Current CGPA <small id="cgNote">${inp.k?"":"not needed for freshers"}</small><input class="inp" id="in-cg" type="number" inputmode="decimal" min="0" max="4" step="0.01" placeholder="${inp.k?"e.g. 3.62":"no CGPA yet"}" value="${inp.k?f2(inp.cg):""}" ${inp.k?"":"disabled"}></label>
       <label>Target CGPA<input class="inp" id="in-tgt" type="number" inputmode="decimal" min="2" max="4" step="0.01" placeholder="e.g. 3.75" value="${f2(inp.tgt)}"></label>
       <label>Goal after graduating <small>optional</small><select class="inp" id="in-goal">${Object.entries(GOALS).map(([k,v])=>`<option value="${k}" ${k===inp.goal?"selected":""}>${v}</option>`).join("")}</select></label>
       <label>Fixed hours a week <small>tuition, job, clubs (optional)</small><input class="inp" id="in-hrs" type="number" inputmode="numeric" min="0" max="80" step="1" placeholder="0" value="${inp.hrs||""}"></label>
     </div>
     <div class="tchips" id="tchips"><span>Quick targets:</span>${[3.5,3.7,3.75,3.8,3.9].map(v=>`<button type="button" data-t="${v}">${f2(v)}${v===3.75?" · Honours":""}</button>`).join("")}</div>
     <p class="nmsg" id="nmsg" role="status"></p>
-    <div class="nbtn"><button class="btn" type="button" id="in-reset">Reset to the example</button><span class="note">Saved only in this browser. Nobody else sees them.</span></div>
+    <div class="nbtn"><button class="btn" type="button" id="in-fresh">I'm a fresher (starting L1-T1)</button><button class="btn" type="button" id="in-reset">Reset to the example</button><span class="note">Saved only in this browser. Nobody else sees them.</span></div>
   </form></section>
   ${resumeBox()}
   <div class="kfig" id="kfig"></div>
@@ -799,12 +802,12 @@ function refreshHome(){
   $("pline").innerHTML=pline();
   $("exb").hidden=!inp.ex;
   document.querySelectorAll("#tchips button").forEach(b=>b.setAttribute("aria-pressed",String(Math.abs(Number(b.dataset.t)-inp.tgt)<1e-9)));
-  const sec=inp.tgt!==3.75?[d.n75,"to finish at 3.75 and graduate with Honours"]:[d.n70,"to finish at 3.70"];
+  const sec=d.k===0?[Math.max(0,(d.n*19.5-18)/15),"average across theory courses at that pace, if every lab is A+"]:inp.tgt!==3.75?[d.n75,"to finish at 3.75 and graduate with Honours"]:[d.n70,"to finish at 3.70"];
   const fmt=v=>v>4?"—":v<=0?"0.00":f2(v);
   const slip=d.out?null:(4-d.nc)*19.5;
   $("kfig").innerHTML=`<div class="k1"><b>${fmt(d.n)}</b><span>${d.out?"target out of reach":`average needed in each of your ${plural(d.left,"term")} left to finish at ${f2(inp.tgt)}`}</span></div>
     <div><b>${fmt(sec[0])}</b><span>${sec[0]>4?"out of reach: ":""}${sec[1]}</span></div>
-    <div><b>${f2(d.max)}</b><span>highest CGPA still possible, with A+ in every course from here</span></div>
+    ${d.k===0?`<div><b>12%</b><span>of your final CGPA rides on each 19.5-credit term, L1-T1 included</span></div>`:`<div><b>${f2(d.max)}</b><span>highest CGPA still possible, with A+ in every course from here</span></div>`}
     <div><b>${slip==null?"—":slip.toFixed(1)}</b><span>grade points you can give away in a 19.5-credit term at that pace${slip==null?"":`, about ${Math.floor(slip/0.75+1e-9)} one-step slips in 3-credit courses`}</span></div>`;
   $("winT").textContent=f2(inp.tgt);
   $("hshort").innerHTML=inShort(shortList(d));
@@ -814,20 +817,24 @@ function refreshHome(){
 function bindHome(){
   const cg=$("in-cg"),k=$("in-k"),tg=$("in-tgt"),gl=$("in-goal"),hr=$("in-hrs");
   const read=()=>{
-    const msgs=[];const c=cg.value===""?NaN:Number(cg.value),t=tg.value===""?NaN:Number(tg.value),h=hr.value===""?0:Number(hr.value);
-    const okc=Number.isFinite(c)&&c>=0&&c<=4,okt=Number.isFinite(t)&&t>=2&&t<=4,okh=Number.isFinite(h)&&h>=0&&h<=80;
+    const msgs=[],kv=Number(k.value),fresh=kv===0;
+    cg.disabled=fresh;cg.placeholder=fresh?"no CGPA yet":"e.g. 3.62";$("cgNote").textContent=fresh?"not needed for freshers":"";
+    if(fresh)cg.value="";else if(cg.value===""&&document.activeElement!==cg)cg.value=f2(inp.cg);
+    const c=fresh?inp.cg:cg.value===""?NaN:Number(cg.value),t=tg.value===""?NaN:Number(tg.value),h=hr.value===""?0:Number(hr.value);
+    const okc=fresh||(Number.isFinite(c)&&c>=0&&c<=4),okt=Number.isFinite(t)&&t>=2&&t<=4,okh=Number.isFinite(h)&&h>=0&&h<=80;
     cg.setAttribute("aria-invalid",String(!okc));tg.setAttribute("aria-invalid",String(!okt));hr.setAttribute("aria-invalid",String(!okh));
     if(!okc)msgs.push("Current CGPA must be between 0.00 and 4.00.");
     if(!okt)msgs.push("Target CGPA must be between 2.00 and 4.00.");
     if(!okh)msgs.push("Fixed hours must be between 0 and 80.");
     if(okt&&t<2.2)msgs.push("BUET's minimum CGPA to graduate is 2.20.");
     $("nmsg").textContent=msgs.join(" ");
-    if(okc&&okt&&okh){inp={cg:c,k:Number(k.value),tgt:t,goal:gl.value,hrs:Math.round(h),ex:false};store.set("te-in",inp);refreshHome()}
+    if(okc&&okt&&okh){inp={cg:c,k:kv,tgt:t,goal:gl.value,hrs:Math.round(h),ex:false};store.set("te-in",inp);refreshHome()}
   };
   $("nums").addEventListener("submit",e=>e.preventDefault());
   [cg,tg,hr].forEach(el=>el.addEventListener("input",read));[k,gl].forEach(el=>el.addEventListener("change",read));
   $("tchips").addEventListener("click",e=>{const b=e.target.closest("button[data-t]");if(!b)return;tg.value=f2(b.dataset.t);read()});
-  $("in-reset").addEventListener("click",()=>{inp={...EX};store.del("te-in");cg.value=f2(inp.cg);k.value=inp.k;tg.value=f2(inp.tgt);gl.value=inp.goal;hr.value=inp.hrs;$("nmsg").textContent="";[cg,tg,hr].forEach(el=>el.setAttribute("aria-invalid","false"));refreshHome();toast("Showing the example numbers")});
+  $("in-fresh").addEventListener("click",()=>{k.value="0";read();toast("Planning from L1-T1")});
+  $("in-reset").addEventListener("click",()=>{inp={...EX};store.del("te-in");cg.disabled=false;$("cgNote").textContent="";cg.value=f2(inp.cg);k.value=inp.k;tg.value=f2(inp.tgt);gl.value=inp.goal;hr.value=inp.hrs;$("nmsg").textContent="";[cg,tg,hr].forEach(el=>el.setAttribute("aria-invalid","false"));refreshHome();toast("Showing the example numbers")});
   observe($("win"),drawWin);
   refreshHome();
 }
@@ -839,27 +846,27 @@ function drawWin(){
   const r05=x=>Math.round(x*20)/20;
   const P=[...new Set([r05(d.nc-0.2),r05(d.nc-0.1),d.rec,d.hi].map(x=>Math.round(clamp(x,0,4)*100)/100))].sort((a,b)=>a-b);
   const C=["var(--o1)","var(--o2)","var(--o3)","var(--o4)"].slice(4-P.length);
-  const val=(p,j)=>(TOT*inp.tgt-(d.pts+p*(CUM[j-1]-d.done)))/(TOT-CUM[j-1]);
+  const val=(p,j)=>(TOT*inp.tgt-(d.pts+p*(CUMd(j)-d.done)))/(TOT-CUMd(j));
   const nar=W<520,m={l:38,r:nar?60:96,t:12,b:28};
   const y1=4.3,y0=Math.max(0,Math.min(3.4,Math.floor((Math.min(d.nc,P[0])-0.3)*10)/10));
   const X=i=>m.l+i*(W-m.l-m.r)/Math.max(1,idx.length-1),Y=v=>m.t+(y1-clamp(v,y0,y1))/(y1-y0)*(H-m.t-m.b);
   let h=`<rect x="${m.l}" y="${m.t}" width="${W-m.l-m.r}" height="${Y(4)-m.t}" style="fill:var(--warn-soft)"/><text x="${m.l+8}" y="${m.t+16}" style="fill:var(--warn);stroke:var(--warn-soft)">Above 4.00: out of reach</text>`;
   const st=(y1-y0)>1.2?2:1;
   for(let q=Math.round(y0*10);q<=43;q++){const v=q/10,y=Y(v);h+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" style="stroke:${q===40?"var(--warn)":"var(--line)"}" stroke-width="${q===40?1.5:1}"/>`;if((q%(nar?2*st:st))===0)h+=`<text x="${m.l-6}" y="${y+4}" text-anchor="end">${v.toFixed(1)}</text>`}
-  idx.forEach((j,i)=>{h+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${nar?TID[j-1].replace("-",""):TID[j-1]}</text>`});
+  idx.forEach((j,i)=>{h+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${nar?TLAB(j).replace("-",""):TLAB(j)}</text>`});
   const ends=[];
   P.forEach((p,k)=>{const v=idx.map(j=>val(p,j)),rec=p===d.rec;
     h+=`<path d="${v.map((a,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(a).toFixed(1)).join("")}" fill="none" style="stroke:${C[k]}" stroke-width="${rec?3.5:2}" stroke-linejoin="round" stroke-linecap="round"/>`;
-    v.forEach((a,i)=>{h+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(a).toFixed(1)}" r="${rec?5:4}" style="fill:${C[k]};stroke:var(--surface)" stroke-width="2" data-tip="Holding ${f2(p)} a term: after ${TID[idx[i]-1]} you would need ${a>4?"more than 4.00, which is impossible":f2(Math.max(0,a))+" in every later term"} to reach ${f2(inp.tgt)}"/>`});
+    v.forEach((a,i)=>{h+=`<circle cx="${X(i).toFixed(1)}" cy="${Y(a).toFixed(1)}" r="${rec?5:4}" style="fill:${C[k]};stroke:var(--surface)" stroke-width="2" data-tip="Holding ${f2(p)} a term: ${idx[i]?"after "+TLAB(idx[i]):"at the start"} you would need ${a>4?"more than 4.00, which is impossible":f2(Math.max(0,a))+" in every later term"} to reach ${f2(inp.tgt)}"/>`});
     ends.push({k,p,y:Y(v[v.length-1])});});
   ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<17)ends[i].y=ends[i-1].y+17;
   const lim=H-m.b-4;for(let i=ends.length-1;i>=0;i--){if(ends[i].y>lim)ends[i].y=lim;if(i<ends.length-1&&ends[i+1].y-ends[i].y<17)ends[i].y=ends[i+1].y-17}
   ends.forEach(e=>{const x=W-m.r+8;h+=`<line x1="${x}" x2="${x+12}" y1="${e.y}" y2="${e.y}" style="stroke:${C[e.k]}" stroke-width="3"/><text x="${x+16}" y="${e.y+4}" class="tk">${nar?"":"hold "}${f2(e.p)}${e.p===d.rec&&!nar?" ★":""}</text>`});
-  h+=`<text x="${X(0)+8}" y="${Y(d.n)-10}" class="tk">now: ${d.out?">4.00":f2(Math.max(0,d.n))}</text>`;
+  h+=`<text x="${X(0)+8}" y="${Y(d.n)-10}" class="tk">${d.k?"now":"start"}: ${d.out?">4.00":f2(Math.max(0,d.n))}</text>`;
   svg.innerHTML=h;
   const low=idx.map(j=>val(P[0],j)),gone=low.findIndex(a=>a>4),rv=idx.map(j=>val(d.rec,j));
-  $("winTitle").textContent=d.out?`Your target is out of reach: even 4.00 a term ends at ${f2(d.max)}`:`Hold ${f2(d.rec)} a term and ${f2(inp.tgt)} stays in reach`+(gone>0?`; hold ${f2(P[0])} and it's gone after ${TID[idx[gone]-1]}`:gone===0?"":`; at ${f2(P[0])} it's still reachable through ${TID[J-1]}`)+(rv.some(a=>a>4)?" (only just)":"");
-  $("winTable").innerHTML=`<table class="t2"><thead><tr><th>Pace held</th>${idx.map(j=>`<th class="num">after ${TID[j-1]}</th>`).join("")}</tr></thead><tbody>${P.map(p=>`<tr><td>${f2(p)}</td>${idx.map(j=>{const a=val(p,j);return`<td class="num">${a>4?">4.00":f2(Math.max(0,a))}</td>`}).join("")}</tr>`).join("")}</tbody></table>`;
+  $("winTitle").textContent=d.out?`Your target is out of reach: even 4.00 a term ends at ${f2(d.max)}`:`Hold ${f2(d.rec)} a term and ${f2(inp.tgt)} stays in reach`+(gone>0?`; hold ${f2(P[0])} and it's gone after ${TLAB(idx[gone])}`:gone===0?"":`; at ${f2(P[0])} it's still reachable through ${TLAB(J)}`)+(rv.some(a=>a>4)?" (only just)":"");
+  $("winTable").innerHTML=`<table class="t2"><thead><tr><th>Pace held</th>${idx.map(j=>`<th class="num">${j?"after "+TLAB(j):"start"}</th>`).join("")}</tr></thead><tbody>${P.map(p=>`<tr><td>${f2(p)}</td>${idx.map(j=>{const a=val(p,j);return`<td class="num">${a>4?">4.00":f2(Math.max(0,a))}</td>`}).join("")}</tr>`).join("")}</tbody></table>`;
 }
 
 /* ---------- how CGPA moves ---------- */
@@ -913,7 +920,7 @@ function bindMarks(){
 /* ---------- course map ---------- */
 const N=D.nodes.map(n=>({id:n[0],title:n[1],t:n[2],r:n[3],reach:n[4],p:n[5]})),E=D.edges;
 let sel=null;
-const downs=id=>{const out=new Set([id]),q=[id];while(q.length){const a=q.pop();for(const e of E)if(e[0]===a&&!out.has(e[1])){out.add(e[1]);q.push(e[1])}}return out};
+const downs=(id,strict)=>{const out=new Set([id]),q=[id];while(q.length){const a=q.pop();for(const e of E)if(e[0]===a&&(!strict||e[2]<2)&&!out.has(e[1])){out.add(e[1]);q.push(e[1])}}return out};
 const REACH=[["EEE 101",14,3],["EEE 105",12,3],["EEE 201",7,2],["EEE 211",4,4],["EEE 207",4,1],["EEE 203",2,6],["EEE 205",1,6],["EEE 309",1,8],["EEE 311",1,5],["EEE 307",1,4],["EEE 305",0,8],["EEE 209",0,6],["EEE 313",0,4],["MATH 357",0,3]];
 function mapHTML(part){
   const d=dv();
@@ -955,7 +962,7 @@ function drawDag(){
     h+=`<g data-id="${n.id}" tabindex="0" role="button" aria-pressed="${n.id===sel}" aria-label="${esc(n.id+", "+n.title+", "+TID[n.t]+": "+n.reach+" later core courses build on it")}" style="cursor:pointer;opacity:${isOn?1:.3}" data-tip="${esc(n.id+" · "+n.title+" ("+TID[n.t]+"). "+n.reach+" later core courses build on it. Booklet p. "+n.p)}"><rect x="${p.x-nw/2}" y="${p.y-nh/2}" width="${nw}" height="${nh}" rx="7" style="fill:${fill};stroke:${stroke}" stroke-width="${isNow||n.id===sel?2.6:1.2}"/><text x="${p.x}" y="${p.y+4.5}" text-anchor="middle" style="stroke:none;font-weight:700;fill:${strong?"#fff":"var(--ink)"}">${n.id}</text></g>`}
   svg.innerHTML=h;
   const s=N.find(n=>n.id===sel);
-  if(s){const list=[...downs(sel)].filter(x=>x!==sel).sort();$("selInfo").innerHTML=`<b>${esc(s.id)} ${esc(s.title)}</b> (${TID[s.t]}): ${list.length?`${plural(list.length,"later core course")} build on it: ${list.join(", ")}.`:"no later core course lists it, but electives may (see the bars below)."}`}
+  if(s){const strict=downs(sel,true),list=[...strict].filter(x=>x!==sel).sort(),extra=[...downs(sel,false)].filter(x=>!strict.has(x)).sort();$("selInfo").innerHTML=`<b>${esc(s.id)} ${esc(s.title)}</b> (${TID[s.t]}): ${list.length?`${plural(list.length,"later core course")} build on it: ${list.join(", ")}.`:"no later core course names it, but electives may (see the bars below)."}${extra.length?` My dashed mapping also links ${extra.join(", ")}.`:""}`}
   else $("selInfo").textContent="Click a course to see what builds on it.";
 }
 function bindMap(){const svg=$("dag");if(!svg)return;
@@ -1068,7 +1075,7 @@ const ROAD=[
 function roadmapHTML(){
   const d=dv(),g=inp.goal;
   const beyond=x=>g==="industry"?[["Career",x.i]]:g==="undecided"?[["Research",x.r],["Industry",x.i]]:[["Research",x.r]];
-  return`${inShort([`You have finished ${plural(d.k,"term")}; ${TID[d.cur]} is next.`,`The recommended pace from here is ${f2(d.rec)} a term.`,g==="industry"?"Career steps are tuned to an industry job.":g==="undecided"?"Both research and industry steps are shown until you pick a goal.":"Research steps are tuned to your goal."])}
+  return`${inShort([d.k?`You have finished ${plural(d.k,"term")}; ${TID[d.cur]} is next.`:"You're starting L1-T1: every term is still ahead of you.",`The recommended pace from here is ${f2(d.rec)} a term.`,g==="industry"?"Career steps are tuned to an industry job.":g==="undecided"?"Both research and industry steps are shown until you pick a goal.":"Research steps are tuned to your goal."])}
   <ol class="trail">${ROAD.map((x,i)=>{const st=i<d.cur?"done":i===d.cur?"now":"";return`<li class="${st}"><span class="tn">${TID[i]}</span><div><h3>${st==="done"?"Done":st==="now"?`This term: ${f2(d.rec)}+`:`${f2(d.rec)}+`}<small>${st==="done"?"counted in your CGPA of "+f2(inp.cg):st==="now"?"you are here":"target GPA"}</small></h3><ul>${x.k.map((t,j)=>`<li>${j===0?`<b>${esc(t)}</b>`:esc(t)}</li>`).join("")}<li>Labs: ${esc(x.labs)}</li>${beyond(x).map(b=>`<li>${b[0]}: ${esc(b[1])} <span class="tag e">General, verify</span></li>`).join("")}</ul></div></li>`}).join("")}</ol>`;
 }
 
@@ -1081,7 +1088,7 @@ function simHTML(part){
     <div class="tbl"><table class="t2" id="bTbl"></table></div>
     <p class="note" style="margin-top:10px">BUET leaves an F out of the GPA but makes you repeat the course, capped at B. The thesis may show as X (in progress) after L4-T1 and be graded at the end. Sources: BUET rules §11, §12, §20.</p></section>`}
   const pace=sim.pace!=null?sim.pace:d.rec;
-  return`${inShort([d.k===1?`Your finished term (${TID[0]}) counts at ${f2(inp.cg)} over ${CUM[0]} credits.`:`Your ${d.k} finished terms count as one block at ${f2(inp.cg)} over ${CUM[d.k-1]} credits.`,`Blank terms use the pace (${f2(pace)}); type a GPA to test a term.`,"Change your current CGPA on the overview."])}
+  return`${inShort([d.k===0?"No finished terms yet, so all 8 terms are open to test.":d.k===1?`Your finished term (${TID[0]}) counts at ${f2(inp.cg)} over ${CUM[0]} credits.`:`Your ${d.k} finished terms count as one block at ${f2(inp.cg)} over ${CUM[d.k-1]} credits.`,`Blank terms use the pace (${f2(pace)}); type a GPA to test a term.`,"Change your current CGPA on the overview."])}
   <div class="calc"><div>
     <div class="sin" id="simIn">${TID.map((t,i)=>i<d.cur?"":`<label class="fld">${t}<input class="inp" type="number" data-i="${i}" min="0" max="4" step="0.01" inputmode="decimal" placeholder="${f2(pace)}" value="${sim.v[i]!=null?f2(sim.v[i]):""}"></label>`).join("")}</div>
     <div class="nbtn" style="margin-top:16px;align-items:flex-end"><label class="fld">Pace for blank terms<input class="inp" type="number" id="pace" min="0" max="4" step="0.01" value="${f2(pace)}" style="width:8em"></label><button class="btn" type="button" id="simReset">Clear terms</button></div>
@@ -1098,9 +1105,9 @@ function drawSim(){
   const projv=after[after.length-1];$("simOut").textContent=f2(projv);
   const nd=blank?(TOT*inp.tgt-d.pts-ent)/blank:null;
   $("simTxt").innerHTML=`projected final CGPA${projv>=3.75?' · <span class="ok2">Honours</span>':""}. ${blank?`To reach ${f2(inp.tgt)}, your blank terms need ${nd>4?'<span class="warn2">more than 4.00, which is out of reach</span>':"an average of "+f2(Math.max(0,nd))}.`:projv+0.0005>=inp.tgt?"Target met.":`Target missed by ${f2(inp.tgt-projv)}.`}`;
-  const lo=Math.max(0,Math.min(3,Math.floor(Math.min(inp.cg,...fut.map(f=>f[1]))*2)/2-0.5)),hi=4,hp=v=>((clamp(v,lo,hi)-lo)/(hi-lo)*100).toFixed(1);
-  $("simBars").innerHTML=`<div class="dn" style="flex:${d.k};height:${hp(inp.cg)}%" data-tip="Finished terms: CGPA ${f2(inp.cg)}"></div>`+fut.map(f=>`<div class="${f[2]?"as":""}" style="flex:1;height:${hp(f[1])}%" data-tip="${TID[f[0]]}: ${f2(f[1])}${f[2]?" (pace)":""}"></div>`).join("")+`<div class="tline" style="bottom:${hp(inp.tgt)}%"><span>target ${f2(inp.tgt)}</span></div>`;
-  $("simX").innerHTML=`<span style="flex:${d.k}">done<b>${f2(inp.cg)}</b></span>`+fut.map((f,j)=>`<span style="flex:1">${TID[f[0]].replace("-","‑")}<b>${f2(after[j])}</b></span>`).join("");
+  const lo=Math.max(0,Math.min(3,Math.floor(Math.min(d.k?inp.cg:4,...fut.map(f=>f[1]))*2)/2-0.5)),hi=4,hp=v=>((clamp(v,lo,hi)-lo)/(hi-lo)*100).toFixed(1);
+  $("simBars").innerHTML=(d.k?`<div class="dn" style="flex:${d.k};height:${hp(inp.cg)}%" data-tip="Finished terms: CGPA ${f2(inp.cg)}"></div>`:"")+fut.map(f=>`<div class="${f[2]?"as":""}" style="flex:1;height:${hp(f[1])}%" data-tip="${TID[f[0]]}: ${f2(f[1])}${f[2]?" (pace)":""}"></div>`).join("")+`<div class="tline" style="bottom:${hp(inp.tgt)}%"><span>target ${f2(inp.tgt)}</span></div>`;
+  $("simX").innerHTML=(d.k?`<span style="flex:${d.k}">done<b>${f2(inp.cg)}</b></span>`:"")+fut.map((f,j)=>`<span style="flex:1">${TID[f[0]].replace("-","‑")}<b>${f2(after[j])}</b></span>`).join("");
 }
 function bindSim(part){
   const d=dv();
@@ -1124,7 +1131,7 @@ function bindSim(part){
 /* ---------- reference ---------- */
 const RULES=[["Degree size","157.5 credits: 151.5 of courses plus a 6-credit thesis, over 8 terms in 4 years","Booklet pp. 4, 9"],["Term","18 weeks: 14 of classes, 2 of recess before the finals, 2 of term finals","Booklet pp. 4–5; BUET rules §3.1"],["Theory marks","Class participation 10%, continuous assessment 20%, final exam 70% (3 hours)","Every theory course page (e.g. booklet p. 68); BUET rules §11.1"],["Class tests","An n-credit course sets at least n+1 and counts the best n (4 tests, best 3 for 3 credits)","Booklet pp. 68, 72, 142; BUET rules §11"],["Valid absences","Up to 3 classes missed for a valid reason may be considered if you email the teacher","Booklet pp. 68, 142"],["Attendance marks","90%+ gives 10, 85–90% gives 9, 80–85% gives 8, and so on down to 60–65% for 4. Under 60% gives 0, and you can't sit the final","BUET rules §11.1, §26.1"],["Grade scale","A+ 80+ (4.00), A 75 (3.75), A− 70 (3.50), B+ 65 (3.25), B 60 (3.00), B− 55 (2.75), C+ 50 (2.50), C 45 (2.25), D 40 (2.00), F below 40 (0)","BUET rules §11"],["GPA and CGPA","Sum of credits × grade points, divided by credits. F is left out of the GPA but stays on the transcript","BUET rules §12, §14, §17"],["Missing a final","Absence from the term final is an F","BUET rules §27"],["F in a core course","Must be repeated, and the repeat is capped at B","BUET rules §20"],["Improvement","Only for grades below B, once per course, capped at B, at most 4 courses in the degree","BUET rules §20"],["Labs","Marks vary by lab, and many are set by the instructor on day one. L3 and L4 project labs put 40–50% on a final project judged with external evaluators","Booklet pp. 68–197"],["Electives","25.5 credits (7 theory courses and 3 labs), with at least 5 courses from your major group","Booklet pp. 7–9, 11"],["Thesis","EEE 400, 3 + 3 credits over L4-T1 and L4-T2, 6 contact hours a week; an ethics seminar, proposal, progress and final presentations, at least 3 seminars; marks set by BUGS","Booklet pp. 22, 202–204"],["Probation","Possible if the term GPA or the CGPA falls below 2.20","BUET rules §18"],["Graduation","Minimum CGPA 2.20; at most 7 years","Booklet p. 5; BUET rules §22, §24"],["Honours","Final CGPA of 3.75 or better","BUET rules §13"],["Dean's List","GPA of 3.75 or above over the two terms of an academic year, with no F. One version of the rules says \"both terms\", so under the strictest reading each term must reach 3.75","BUET rules §13.1"],["Credit load","15 to 24 credits a term","BUET rules §10.2"]];
 function rulesHTML(){return`${inShort(["Grades, retakes, Honours and the Dean's List come from BUET's rules, not the booklet.","Ask your adviser whether a newer ordinance changes any of them."])}<div class="tbl"><table><thead><tr><th>Rule</th><th>What it says</th><th>Where to check</th></tr></thead><tbody>${RULES.map(r=>`<tr><td>${r[0]}</td><td>${esc(r[1])}</td><td>${r[2]}</td></tr>`).join("")}</tbody></table></div>`}
-const SRC=[["BUET EEE: undergraduate rules and regulations","The grade scale, attendance marks, class-test rule, retakes, probation, Honours and the Dean's List.","https://eee.buet.ac.bd/academics/undergraduate/rules/BUET_EEE_UG_2020_RULES_N_REGULATIONS.pdf"],["BUET CSE: undergraduate academic evaluation","A cross-check of the grade scale, the 10/20/70 split and the improvement rules.","https://cse.buet.ac.bd/academics/ug_eval"],["BUET CSE: scholarships and funds","A cross-check that Honours starts at a CGPA of 3.75.","https://cse.buet.ac.bd/academics/fund"],["BUET CSE: undergraduate program","The \"average of 3.75 over two terms\" wording of the Dean's List.","https://cse.buet.ac.bd/home/ug"],["BUET EEE: undergraduate page","Where the department posts its curriculum and rules.","https://eee.buet.ac.bd/academics/undergraduate"],["Research Trail","A sister guide to doing research and publishing it, for when you start your thesis.","https://prionta2018-collab.github.io/research-trail/"]];
+const SRC=[["BUET EEE: undergraduate rules and regulations","The grade scale, attendance marks, class-test rule, retakes, probation, Honours and the Dean's List.","https://eee.buet.ac.bd/academics/undergraduate/rules/BUET_EEE_UG_2020_RULES_N_REGULATIONS.pdf"],["BUET CSE: undergraduate academic evaluation","A cross-check of the grade scale, the 10/20/70 split and the improvement rules.","https://cse.buet.ac.bd/academics/ug_eval"],["BUET CSE: scholarships and funds","A cross-check that Honours starts at a CGPA of 3.75.","https://cse.buet.ac.bd/academics/fund"],["BUET CSE: undergraduate program","The \"average of 3.75 over two terms\" wording of the Dean's List.","https://cse.buet.ac.bd/home/ug"],["BUET EEE: undergraduate page","Where the department posts its curriculum and rules.","https://eee.buet.ac.bd/academics/undergraduate"]];
 function sourcesHTML(){const host=u=>{try{return new URL(u).hostname.replace(/^www\./,"")}catch(e){return u}};
   return`<div class="cols" style="margin-bottom:56px">
   <div class="panel good"><h3>${icon("good")}What was checked</h3><ul class="notes"><li>The 8 term totals (19.5 × 7 + 21) add up to 157.5, matching §14.8. Theory 117, labs 34.5 and thesis 6 also add up to 157.5.</li><li>The category totals (12 + 15 + 10.5 + 75 + 25.5 + 13.5 + 6) match §14.8 and the course lists in §14.</li><li>Worked example the simulator reproduces: (19.5 × 3.60 + 138 × 3.80) ÷ 157.5 = 594.6 ÷ 157.5 = 3.775.</li><li>Keystone counts follow the booklet's "Knowledge required" lines in Part C. Dashed links are left out.</li></ul></div>
@@ -1161,7 +1168,7 @@ function route(){
   window.scrollTo({top:0});
 }
 
-/* ---------- reading settings (as in Research Trail) ---------- */
+/* ---------- reading settings ---------- */
 const root=document.documentElement,hostTheme=root.getAttribute("data-theme");
 let size=store.get("te-size")||"m",theme=store.get("te-theme")||"auto";
 function applySettings(){
