@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Track EEE</title>
-<meta name="claude:search" content="Track EEE is a CGPA planner for BUET Electrical and Electronic Engineering students. You enter your current CGPA, the last term you finished and a target, and every page recalculates: the average you need each term, a marks-to-grade calculator, a course map, workload by term, strategies, a roadmap, a weekly checklist and a CGPA simulator. It uses a navy sidebar and white reading pages in the style of a field guide. Also called a CGPA calculator, grade planner or degree roadmap.">
-<meta name="description" content="A free CGPA planner for BUET EEE students. Enter your current CGPA and target to see the average you need each term, a marks-to-grade calculator, a course map, strategies, a roadmap and a simulator.">
+<meta name="claude:search" content="Track EEE is a roadmap guide for BUET Electrical and Electronic Engineering students. You enter your current CGPA, the last term you finished and a target, and every page recalculates: the average you need each term, a marks-to-grade calculator, a course map, workload by term, strategies, a roadmap, a weekly checklist and a CGPA simulator. It uses a navy sidebar and white reading pages in the style of a field guide. Also covers degree planning, course prerequisites and GPA simulation.">
+<meta name="description" content="A roadmap guide for BUET EEE students. Enter your current CGPA and target to see the average you need each term, a marks-to-grade calculator, a course map, strategies, a roadmap and a simulator.">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230F2342'/%3E%3Ccircle cx='16' cy='16' r='11.5' fill='none' stroke='%23EAF0F8' stroke-width='1.8'/%3E%3Cpath d='M9.6 20.6l4.1-4.1 3.4 1.7 5.2-6.3' fill='none' stroke='%23AFC2F8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='22.4' cy='11.7' r='2.3' fill='%237CCB9C'/%3E%3C/svg%3E">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,15 +15,15 @@
 <meta name="apple-mobile-web-app-title" content="Track EEE">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Track EEE">
-<meta property="og:title" content="Track EEE — CGPA planner for BUET EEE">
+<meta property="og:title" content="Track EEE — BUET EEE roadmap guide">
 <meta property="og:description" content="Enter your current CGPA and target to see the average you need each term, plus a course map, strategies, a roadmap and a simulator.">
 <meta property="og:url" content="https://track-eee.web.app/">
 <meta property="og:image" content="https://track-eee.web.app/social-preview.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Track EEE, a CGPA planner for BUET EEE: What do you need each term to reach your target CGPA?">
+<meta property="og:image:alt" content="Track EEE, a roadmap guide for BUET EEE: What do you need each term to reach your target CGPA?">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Track EEE — CGPA planner for BUET EEE">
+<meta name="twitter:title" content="Track EEE — BUET EEE roadmap guide">
 <meta name="twitter:description" content="Enter your current CGPA and target to see the average you need each term, plus a course map, strategies, a roadmap and a simulator.">
 <meta name="twitter:image" content="https://track-eee.web.app/social-preview.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -619,7 +619,7 @@ table.t2 td:first-child{white-space:normal}
 <div class="shell">
   <aside aria-label="Site navigation">
     <div class="side-head">
-      <a class="brand" href="#home"><svg class="brandmark" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21l5-5 4 2 7-8" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="10" r="2.3" fill="var(--accent)"/></svg><span class="bt"><b>Track EEE</b><small>BUET EEE CGPA planner</small></span></a>
+      <a class="brand" href="#home"><svg class="brandmark" width="34" height="34" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="14" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21l5-5 4 2 7-8" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="24" cy="10" r="2.3" fill="var(--accent)"/></svg><span class="bt"><b>Track EEE</b><small>BUET EEE roadmap guide</small></span></a>
     </div>
     <div class="side-scroll">
       <a class="mine" id="mine" href="#home"></a>
@@ -721,7 +721,7 @@ const KEYW={0:"EEE 101 now, then EEE 105",1:"EEE 105 now, then EEE 201 and EEE 2
 const SELNOW={0:"EEE 101",1:"EEE 105",2:"EEE 201",3:"EEE 207",4:"EEE 309",5:"EEE 317",6:"EEE 415",7:"EEE 439"};
 function letterBand(t){const G=[["A+",4],["A",3.75],["A−",3.5],["B+",3.25],["B",3],["B−",2.75],["C+",2.5],["C",2.25],["D",2]];
   if(t>=3.97)return"A+";for(let i=1;i<G.length;i++){const u=G[i-1],l=G[i];if(t>=l[1]){if(u[1]-t<0.05)return u[0];if(t-l[1]<0.05)return l[0];return`between ${l[0]} and ${u[0]}`}}return"below D"}
-const mixTxt=p=>{const t=(p*19.5-4.5*4)/15;return t>4?"more than A+ across theory even with A+ labs, which is not possible":`about ${f2(Math.max(0,t))} across theory courses (${letterBand(t)}) if every lab is A+`};
+const mixTxt=(p,unit=false)=>{const t=(p*19.5-4.5*4)/15;return t>4?"more than A+ across theory even with A+ labs, which is not possible":`${unit?"in a 19.5-credit term, ":""}about ${f2(Math.max(0,t))} across theory courses (${letterBand(t)}) if every lab is A+`};
 
 function finding(d){
   if(d.out)return`${f2(inp.tgt)} is out of reach: the highest CGPA still possible is ${f2(d.max)}.`;
@@ -793,7 +793,7 @@ function renderMine(){
 /* ---------- overview ---------- */
 function homeHTML(){
   return`<section class="hero"><div class="hero-in">
-    <span class="eyebrow">Free CGPA planner for BUET EEE</span>
+    <span class="eyebrow">Roadmap guide for BUET EEE</span>
     <h1 tabindex="-1">Track EEE</h1>
     <p class="hero-sub" id="finding"></p>
     <p class="pline" id="pline"></p>
@@ -938,19 +938,19 @@ function marksHTML(){
   </div><div>
     <div class="figtitle">Final-exam score needed for A+</div>
     <div class="tbl"><table class="t2 heat" id="heat"></table></div>
-    <p class="note" style="margin-top:10px">Rows: attendance marks. Columns: class-test marks out of 20. Darker means a harder final; your inputs are outlined.</p>
+    <p class="note" style="margin-top:10px">Rows: eligible attendance marks (60%+). Columns: class-test marks out of 20. Darker means a harder final; your nearest cell is outlined.</p>
   </div></div>
   <figcaption><b>Sources:</b> marks split 10/20/70 on every theory course page (e.g. booklet p. 68) and BUET rules §11.1; 4 tests, best 3 on booklet pp. 68, 72, 142; attendance marks and the 60% minimum in BUET rules §11.1 and §26.1; missing a final is an F under §27.</figcaption></figure>`;
 }
 function bindMarks(){
   const up=()=>{
-    const am=attM(ms.att),ct=ms.ct,req=c=>(c-am-ct)/70*100,ap=req(80);
+    const am=attM(ms.att),ct=ms.ct,req=c=>(c-am-ct)/70*100,ap=req(80),fmtM=x=>Number.isInteger(x)?String(x):x.toFixed(1);
     $("attO").textContent=`${ms.att}% → ${am}/10`;$("ctO").textContent=`${ct} / 20`;
     if(ms.att<60){$("needAp").textContent="barred";$("needTxt").innerHTML='<span class="warn2">Under 60% attendance you can\'t sit the final, so the course is an F.</span>'}
-    else{$("needAp").textContent=ap>100?"—":ap<=0?"0%":ap.toFixed(1)+"%";$("needTxt").textContent=ap>100?"A+ is out of reach with these marks":`needed in the final for A+ (${Math.max(0,Math.ceil(80-am-ct))} of 70)`}
-    $("needTbl").innerHTML=`<thead><tr><th>Grade</th><th class="num">Final needed</th><th class="num">Of 70</th></tr></thead><tbody>${[["A",75],["A−",70],["B+",65],["B",60]].map(r=>{const v=req(r[1]);return`<tr><td>${r[0]}</td><td class="num">${ms.att<60?"—":v>100?"out of reach":v<=0?"secured":v.toFixed(1)+"%"}</td><td class="num">${ms.att<60||v>100?"—":Math.max(0,Math.ceil(r[1]-am-ct))}</td></tr>`}).join("")}</tbody>`;
-    const A=[10,9,8,7,6],CT=[20,18,16,14,12],lab={10:"≥90%",9:"85–89%",8:"80–84%",7:"75–79%",6:"70–74%"},ca=CT.reduce((b,c)=>Math.abs(c-ct)<Math.abs(b-ct)?c:b,CT[0]);
-    $("heat").innerHTML=`<thead><tr><th>Attendance</th>${CT.map(c=>`<th>CT ${c}</th>`).join("")}</tr></thead><tbody>${A.map(a=>`<tr><td>${a}/10 <span class="note">${lab[a]}</span></td>${CT.map(c=>{const v=(80-a-c)/70*100,t=clamp((v-70)/20,0,1);return`<td class="${a===am&&c===ca?"on":""}" style="background:color-mix(in srgb,var(--s1) ${(6+t*50).toFixed(0)}%,var(--surface))" data-tip="Attendance ${a}/10, class tests ${c}/20: A+ needs ${v.toFixed(1)}% (${Math.ceil(80-a-c)} of 70) in the final">${v.toFixed(1)}</td>`}).join("")}</tr>`).join("")}</tbody>`;
+    else{$("needAp").textContent=ap>100?"—":ap<=0?"0%":ap.toFixed(1)+"%";$("needTxt").textContent=ap>100?"A+ is out of reach with these marks":`needed in the final for A+ (${fmtM(Math.max(0,80-am-ct))} of 70)`}
+    $("needTbl").innerHTML=`<thead><tr><th>Grade</th><th class="num">Final needed</th><th class="num">Of 70</th></tr></thead><tbody>${[["A",75],["A−",70],["B+",65],["B",60]].map(r=>{const v=req(r[1]);return`<tr><td>${r[0]}</td><td class="num">${ms.att<60?"—":v>100?"out of reach":v<=0?"secured":v.toFixed(1)+"%"}</td><td class="num">${ms.att<60||v>100?"—":fmtM(Math.max(0,r[1]-am-ct))}</td></tr>`}).join("")}</tbody>`;
+    const A=[10,9,8,7,6,5,4],CT=[20,18,16,14,12],lab={10:"≥90%",9:"85–89%",8:"80–84%",7:"75–79%",6:"70–74%",5:"65–69%",4:"60–64%"},ca=CT.reduce((b,c)=>Math.abs(c-ct)<Math.abs(b-ct)?c:b,CT[0]);
+    $("heat").innerHTML=`<thead><tr><th>Attendance</th>${CT.map(c=>`<th>CT ${c}</th>`).join("")}</tr></thead><tbody>${A.map(a=>`<tr><td>${a}/10 <span class="note">${lab[a]}</span></td>${CT.map(c=>{const v=(80-a-c)/70*100,t=clamp((v-70)/22,0,1);return`<td class="${a===am&&c===ca?"on":""}" style="background:color-mix(in srgb,var(--s1) ${(6+t*50).toFixed(0)}%,var(--surface))" data-tip="Attendance ${a}/10, class tests ${c}/20: A+ needs ${v.toFixed(1)}% (${fmtM(80-a-c)} of 70) in the final">${v.toFixed(1)}</td>`}).join("")}</tr>`).join("")}</tbody>`;
   };
   $("att").addEventListener("input",e=>{ms.att=Number(e.target.value);store.set("te-marks",ms);up()});
   $("ct").addEventListener("input",e=>{ms.ct=Number(e.target.value);store.set("te-marks",ms);up()});
@@ -1083,7 +1083,8 @@ function cardHTML(d){
   if(all.length>=7)tip.push(`This is a big foundation: ${all.length} later core courses use it. Aim to understand it well, not just pass it.`);
   else if(all.length>=2)tip.push(`${all.length} later core courses use it, so keep your notes and solved problems.`);
   else if(el.length)tip.push(`Few core courses use it, but ${plural(el.length,"elective")} do, so it matters most if you pick that group.`);
-  if(st==="done"&&users.length)tip.push(`You've finished it. If it felt weak, revise it before ${TID[Math.min(...users.map(u=>NB[u[1]].t))]}.`);
+  const nextT=users.map(u=>NB[u[1]].t).filter(t=>t>=d.cur);
+  if(st==="done"&&nextT.length){const nt=Math.min(...nextT);tip.push(`You've finished it. If it felt weak, revise it ${nt===d.cur?"now for":"before"} ${TID[nt]}.`);}
   else if(st==="now")tip.push("You're taking it this term.");
   else if(st===""&&needs.length)tip.push(`Before it starts in ${TID[n.t]}, revise ${joinList([...new Set(needs.map(e=>e[0]))])}.`);
   const li=(e,other)=>{const c=e[other],w=WHY[e[0]+">"+e[1]];return`<li>${cref(c)} <span class="note">${esc(NB[c]?NB[c].title:"")} · ${NB[c]?TID[NB[c].t]:""}</span><br>${w?esc(w[0].toUpperCase()+w.slice(1)):""}${e[2]===2?' <span class="tag e">my match</span>':""}</li>`};
@@ -1126,7 +1127,7 @@ function drawDag(){
   const vert=W<640,pos={};let H,nw,nh=30;
   if(!vert){H=340;const cw=(W-16)/7;nw=Math.min(100,cw-16);N.forEach(n=>{const k=N.filter(x=>x.t===n.t).length,gap=(H-48)/4;pos[n.id]={x:8+cw*n.t+cw/2,y:36+(4-k)*gap/2+n.r*gap+gap/2}})}
   else{const rh=66;H=7*rh+10;nw=Math.min(92,(W-8-30)/4);N.forEach(n=>{const k=N.filter(x=>x.t===n.t).length,gw=(W-8)/k;pos[n.id]={x:4+gw*n.r+gw/2,y:28+n.t*rh+rh/2}})}
-  $("dagBox").style.height=H+"px";
+  const box=$("dagBox");if(box.style.height!==H+"px")box.style.height=H+"px";
   const on=downs(sel,false);
   let h=`<defs>${["a0","a1"].map((id,i)=>`<marker id="${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L8,4L0,8z" style="fill:${i?"var(--s1)":"var(--faint)"}"/></marker>`).join("")}</defs>`;
   for(let t=0;t<7;t++){const isNow=t===d.cur;h+=vert?`<text x="4" y="${28+t*66+6}" style="${isNow?"fill:var(--now);":""}font-weight:700">${TID[t]}</text>`:`<text x="${8+(W-16)/7*t+(W-16)/14}" y="14" text-anchor="middle" style="${isNow?"fill:var(--now);":""}font-weight:700">${TID[t]}</text>`}
@@ -1150,7 +1151,7 @@ function bindMap(part){
     svg.addEventListener("click",e=>pick(e.target.closest("g[data-id]")));
     svg.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(e.target.closest("g[data-id]"))}});
     $("xsel").addEventListener("change",e=>{sel=e.target.value;showCard();drawDag()});
-    showCard();observe(svg,drawDag);
+    showCard();drawDag();observe(svg,drawDag);
   }
 }
 
@@ -1177,13 +1178,13 @@ function strats(d){
   let ex="";if(d.left>=2){const bad=Math.max(0,d.rec-0.3),x=(TOT*inp.tgt-d.pts-CR[d.cur]*bad)/(d.rem-CR[d.cur]);ex=`If ${TID[d.cur]} comes in at ${f2(bad)}, the terms after it need ${x>4?"more than 4.00, so the target would have to drop":f2(x)+" a term to reach "+f2(inp.tgt)}.`}
   return[
     {tag:"Recommended",n:"Foundation first",pace:d.rec,h:[ch,h,20,4,2],rec:1,
-     target:`${f2(d.rec)} or better every term. That's ${mixTxt(d.rec)}.`,
+     target:`${f2(d.rec)} or better every term — ${mixTxt(d.rec,true)}.`,
      how:`Spend the deepest hours on the key courses (${KEYW[d.cur]}). Keep full attendance and sit every class test. Treat A+ as the normal grade for a lab. Start finals prep on the first day of recess.`,
      beyond:ind?"In L1–L2, one small project a term. In L3, an internship or industry project. In L4, a practical thesis.":"In L1–L2, reading and department seminars. In L3, a small project with a faculty member. In L4, a thesis aimed at a paper.",
      cost:"Club leadership and competitions mostly wait until L3, and work outside the syllabus starts late.",risk:"Moderate",
      sw:`If a term comes in more than 0.10 under ${f2(d.rec)}, switch to the recovery protocol. After two terms well above it with time to spare, add hours from the third plan.`},
     {tag:"Alternative",n:"CG maximiser",pace:d.hi,h:[ch,h,27,5,0],
-     target:`${f2(d.hi)} or better every term. That's ${mixTxt(d.hi)}.`,
+     target:`${f2(d.hi)} or better every term — ${mixTxt(d.hi,true)}.`,
      how:"Everything in the recommended plan, plus past papers all term and full mock finals in recess. Take on nothing new.",
      beyond:ind?"Mostly through the thesis and one internship; your CG carries the CV.":"Mostly through the thesis; your CG carries the application.",
      cost:`Almost all slack${h?`, and your ${plural(h,"fixed hour")} become the binding limit`:""}.`,risk:"High",
@@ -1338,7 +1339,7 @@ function pageHTML(p,partId){
   <nav class="pager">${prev}${next}</nav>`;
 }
 let ROs=[];
-const observe=(el,fn)=>{if(!el||!window.ResizeObserver){fn();return}const ro=new ResizeObserver(()=>fn());ro.observe(el);ROs.push(ro)};
+const observe=(el,fn)=>{if(!el||!window.ResizeObserver){fn();return}let raf=0,lw=-1;const ro=new ResizeObserver(es=>{const w=es[0]?Math.round(es[0].contentRect.width):el.clientWidth;if(w===lw)return;lw=w;cancelAnimationFrame(raf);raf=requestAnimationFrame(()=>{raf=0;fn()})});ro.observe(el);ROs.push({disconnect(){cancelAnimationFrame(raf);ro.disconnect()}})};
 function route(){
   ROs.forEach(r=>r.disconnect());ROs=[];tip.hidden=true;
   const raw=(location.hash||"#home").slice(1),[id,...rest]=raw.split("-"),part=rest.join("-");

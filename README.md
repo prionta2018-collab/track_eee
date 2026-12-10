@@ -1,6 +1,6 @@
 # Track EEE
 
-A free CGPA planner for BUET Electrical and Electronic Engineering (EEE) students.
+A roadmap guide for BUET Electrical and Electronic Engineering (EEE) students.
 
 Developed by Prionta (2506066).
 
@@ -12,7 +12,7 @@ Enter your current CGPA, the last term you finished and your target CGPA. Freshe
 - A chart of how the window closes if you hold different paces
 - How CGPA moves: BUET's grade scale, retakes and the F rule
 - Marks-to-grade calculator (attendance, class tests and the final)
-- Course map of keystone courses, built from the booklet's "Knowledge required" lines
+- Course map of key courses, built from the booklet's "Knowledge required" lines
 - Workload by term and where lab marks come from
 - Three strategies set from your numbers, plus a recovery plan
 - Term rhythm and a weekly checklist with saved ticks
@@ -51,7 +51,7 @@ On an Android phone, open the site in Chrome and choose **Add to Home screen** (
 
 One-time setup:
 
-1. In the [Firebase console](https://console.firebase.google.com/), choose **Create a project** and name it `track-eee`. Google Analytics isn't needed. If Firebase gives the project a different ID, put that ID in `.firebaserc` and `.github/workflows/deploy-firebase.yml`, and in the three `track-eee.web.app` addresses near the top of `index.html`.
+1. In the [Firebase console](https://console.firebase.google.com/), choose **Create a project** and name it `track-eee`. Google Analytics isn't needed. If Firebase gives the project a different ID, put that ID in `.firebaserc` and `.github/workflows/deploy-firebase.yml`, and in the four `track-eee.web.app` addresses near the top of `index.html`.
 2. Install the Firebase CLI (needs Node.js): `npm install -g firebase-tools`, then `firebase login`.
 3. In this folder, run `firebase deploy --only hosting`. The site appears at https://track-eee.web.app.
 
